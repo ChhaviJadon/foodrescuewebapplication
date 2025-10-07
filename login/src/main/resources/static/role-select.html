@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Select Role | Food Rescue</title>
+    <style>
+        body {
+          font-family: Arial, sans-serif;
+          background-color: #f2f6f8;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          height: 100vh;
+        }
+        h1 { color: #333; }
+        .card {
+          background: white;
+          border-radius: 12px;
+          box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+          padding: 30px;
+          text-align: center;
+          width: 300px;
+        }
+        button {
+          margin: 10px;
+          padding: 10px 20px;
+      border: none;
+      background-color: #3b82f6;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover { background-color: #2563eb; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>Welcome to Food Rescue</h1>
+    <p>Select your role to continue</p>
+    <div>
+        <form th:action="@{/login/user}">
+            <button type="submit">User</button>
+        </form>
+        <form th:action="@{/login/admin}">
+            <button type="submit">Admin</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

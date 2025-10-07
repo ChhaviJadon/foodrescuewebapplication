@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Signup | Food Rescue</title>
+    <style>
+        /* General body styling */
+        body {
+          font-family: Arial, sans-serif;
+          background-color: #f8f9fa;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          height: 100vh;
+          margin: 0;
+        }
+
+        /* Container for the form */
+        form {
+          background-color: #ffffff;
+          padding: 30px 40px;
+          border-radius: 10px;
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+          width: 300px;
+        }
+
+        /* Heading */
+        h2 {
+          text-align: center;
+          color: #333333;
+          margin-bottom: 20px;
+        }
+
+        /* Labels */
+        label {
+          display: block;
+          margin-bottom: 5px;
+          color: #555555;
+          font-weight: bold;
+        }
+
+        /* Input fields */
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+          width: 100%;
+          padding: 8px 10px;
+          margin-bottom: 15px;
+          border: 1px solid #cccccc;
+          border-radius: 5px;
+          box-sizing: border-box;
+          transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+          border-color: #007bff;
+          outline: none;
+        }
+
+        /* Submit button */
+        button {
+          width: 100%;
+          padding: 10px;
+          background-color: #28a745;
+          color: white;
+          border: none;
+          border-radius: 5px;
+          cursor: pointer;
+          font-size: 16px;
+          transition: background-color 0.3s;
+        }
+
+        button:hover {
+          background-color: #218838;
+        }
+
+        /* Links */
+        p {
+          text-align: center;
+          margin-top: 15px;
+          color: #555555;
+        }
+
+        a {
+          color: #007bff;
+          text-decoration: none;
+        }
+
+        a:hover {
+          text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<form th:action="@{/register}" th:object="${user}" method="post">
+    <h2>User Signup</h2>
+    <input type="hidden" name="role" value="USER" />
+    <label>Name:</label>
+    <input type="text" th:field="*{name}" required>
+    <label>Email:</label>
+    <input type="email" th:field="*{email}" required>
+    <label>Password:</label>
+    <input type="password" th:field="*{password}" required>
+    <button type="submit">Register</button>
+    <p>Already have an account? <a th:href="@{/login/user}">Login</a></p>
+    <p><a th:href="@{/start}">⬅ Back</a></p>
+</form>
+</body>
+</html>
