@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/header.html :: head (title='User  - Profile')}"></head>
+<body>
+<div th:insert="~{fragments/navbar.html :: navbar(role='USER')}"></div>
+
+<div class="container mt-4" sec:authorize="hasRole('USER')">
+  <h2>My Profile</h2>
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body text-center">
+          <img th:src="${user.profileImageUrl ?: '/images/default-user.png'}" alt="Profile" class="rounded-circle img-fluid mb-3" style="width: 150px; height: 150px; object-fit: cover;">
+          <h5 th:text="${user.name}">User  Name</h5>
+          <p class="text-muted" th:text="${user.email}">user@example.com</p>
+          <p class="text-muted">Rescues Completed: <span th:text="${user.rescueCount ?: 0}">0</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-8">
+      <form th:action="@{/user/profile/update}" th:object="${userDTO}" method="post">
+        <div class="mb-3">
+          <label for="name" class="form-label">Full Name</label>
+          <input type="text" class="form-control" id="name" th:field="*{name}" required>
+          <div th:if="${#fields.hasErrors('name')}" class="text-danger" th:errors="*{name}"></div>
+        </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" class="form-control" id="email" th:field="*{email}" required>
+        </div>
+        <div class="mb-3">
+          <label for="phone" class="form-label">Phone</label>
+          <input type="tel" class="form-control" id="phone" th:field="*{phone}">
+        </div>
+        <div class="mb-3">
+          <label for="address" class="form-label">Address</label>
+          <textarea class="form-control" id="address" rows="2" th:field="*{address}"></textarea>
+        </div>
+        <div class="mb-3">
+          <label for="profileImage" class="form-label">Profile Image</label>
+          <input type="file" class="form-control" id="profileImage" th:field="*{profileImage}" accept="image/*">
+        </div>
+        <button type="submit" class="btn btn-primary">Update Profile</button>
+        <a th:href="@{/user/home}" class="btn btn-secondary">Cancel</a>
+      </form>
+
+      <div th:if="${success}" class="alert alert-success mt-3">Profile updated successfully!</div>
+      <div th:if="${error}" class="alert alert-danger mt-3" th:text="${error}">Error updating profile.</div>
+    </div>
+  </div>
+
+  <!-- Recent Rescues Section -->
+  <div class="row mt-4">
+    <div class="col-12">
+      <h4>Recent Rescues</h4>
+      <div th:if="${rescues.isEmpty()}" class="alert alert-info">No rescues yet. Start exploring!</div>
+      <div th:each="rescue : ${rescues}" class="card mb-2">
+        <div class="card-body">
+          <h6 th:text="${rescue.foodTitle}">Rescued Item</h6>
+          <small class="text-muted" th:text="${rescue.rescueDate}">Date</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div th:replace="~{fragments/footer.html}"></div>
+<link th:href="@{/css/home.css}" rel="stylesheet">
+</body>
+</html>

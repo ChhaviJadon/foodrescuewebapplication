@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/header.html :: head (title='User  - Explore Food Rescues')}"></head>
+<body>
+<div th:insert="~{fragments/navbar.html :: navbar(role='USER')}"></div>
+<div th:insert="~{fragments/hamburger-menu.html}"></div>
+
+<div class="container mt-4" sec:authorize="hasRole('USER')">
+  <h2>Explore Available Food Rescues</h2>
+  <p>Find food items near you that need rescuing.</p>
+
+  <!-- Search/Filter Form -->
+  <form th:action="@{/user/explore}" method="get" class="mb-4">
+    <div class="row">
+      <div class="col-md-5">
+        <input type="text" class="form-control" name="keyword" placeholder="Search by food type or description..." th:value="${param.keyword}">
+      </div>
+      <div class="col-md-3">
+        <input type="text" class="form-control" name="location" placeholder="Location (e.g., city)" th:value="${param.location}">
+      </div>
+      <div class="col-md-2">
+        <select class="form-select" name="category">
+          <option value="">All Categories</option>
+          <option value="fruits">Fruits & Vegetables</option>
+          <option value="bakery">Bakery</option>
+          <option value="dairy">Dairy</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Search</button>
+      </div>
+    </div>
+  </form>
+
+  <div th:if="${foods == null or foods.isEmpty()}" class="alert alert-info">No food items found. Try adjusting your search or check back later!</div>
+
+  <!-- Food Items Grid -->
+  <div class="row">
+    <div th:each="food : ${foods}" class="col-md-4 mb-4">
+      <div class="card h-100 shadow-sm">
+        <img th:src="${food.imageUrl ?: '/images/food1.jpg'}" class="card-img-top" alt="Food Item" style="height: 200px; object-fit: cover;">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title" th:text="${food.title}">Food Title</h5>
+          <p class="card-text flex-grow-1" th:text="${food.description}">Item description...</p>
+          <ul class="list-unstyled text-muted small">
+            <li>Location: <span th:text="${food.location}">City</span></li>
+            <li>Quantity: <span th:text="${food.quantity}">5 kg</span></li>
+            <li>Expiry: <span th:text="${food.expiryDate}">2023-12-31</span></li>
+          </ul>
+          <a th:href="@{/food/view/{id}(id=${food.id})}" class="btn btn-success mt-auto">View & Rescue</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <nav th:if="${totalPages > 1}" aria-label="Pagination" class="mt-4">
+    <ul class="pagination justify-content-center">
+      <li class="page-item" th:each="pageNum : ${#numbers.sequence(1, totalPages)}">
+        <a class="page-link"
+           th:href="@{/user/explore(keyword=${param.keyword}, location=${param.location}, category=${param.category}, page=${pageNum})}"
+           th:text="${pageNum}">1</a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="text-center mt-4">
+    <a th:href="@{/user/home}" class="btn btn-outline-secondary">Back to Home</a>
+  </div>
+</div>
+
+<div th:insert="~{fragments/bottom-navigation.html :: bottom-nav}"></div>
+<div th:replace="~{fragments/footer.html}"></div>
+<link th:href="@{/css/home.css}" rel="stylesheet">
+<script th:src="@{/js/validation.js}"></script>
+</body>
+</html>

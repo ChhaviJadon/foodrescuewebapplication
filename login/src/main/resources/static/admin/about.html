@@ -1,0 +1,85 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">-->
+<!--<head th:replace="~{fragments/header.html :: head (title='Admin - About')}"></head>-->
+<!--<body>-->
+<!--<div th:insert="~{fragments/navbar.html :: navbar(role='ADMIN')}"></div>-->
+
+<!--<div class="container mt-4" sec:authorize="hasRole('ADMIN')">-->
+<!--  <h2>About Food Rescue (Admin View)</h2>-->
+<!--  <p>This app connects food donors (admins) with rescuers (users) to reduce waste. As an admin, you manage listings and monitor activity.</p>-->
+<!--  <div class="row">-->
+<!--    <div class="col-md-6">-->
+<!--      <h4>Admin Features</h4>-->
+<!--      <ul>-->
+<!--        <li>Add and manage food items</li>-->
+<!--        <li>View rescue history</li>-->
+<!--        <li>Send notifications</li>-->
+<!--      </ul>-->
+<!--    </div>-->
+<!--    <div class="col-md-6">-->
+<!--      <img th:src="@{/images/logo.png}" alt="Logo" class="img-fluid">-->
+<!--    </div>-->
+<!--  </div>-->
+<!--  <a th:href="@{/admin/homepage}" class="btn btn-primary mt-3">Back to Dashboard</a>-->
+<!--</div>-->
+
+<!--<div th:replace="~{fragments/footer.html}"></div>-->
+<!--<link th:href="@{/css/admin.css}" rel="stylesheet">-->
+<!--</body>-->
+<!--</html>-->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/header.html :: head (title='Admin - About')}">
+  <!-- Additional admin-specific CSS -->
+  <link th:href="@{/css/admin.css}" rel="stylesheet">
+  <!-- Bootstrap Icons for list icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+<div th:insert="~{fragments/navbar.html :: navbar(role='ADMIN')}"></div>
+
+<div class="container mt-4 animate-fade-in" sec:authorize="hasRole('ADMIN')">
+  <div class="about-header animate-slide-in-down">
+    <h2 class="text-primary mb-4">About Food Rescue (Admin View)</h2>
+    <p class="lead">This app connects food donors (admins) with rescuers (users) to reduce waste. As an admin, you manage listings and monitor activity.</p>
+  </div>
+
+  <div class="row mt-5">
+    <div class="col-md-6 animate-slide-in-left">
+      <h4 class="text-secondary mb-3">Admin Features</h4>
+      <ul class="list-unstyled feature-list">
+        <li class="feature-item mb-2">
+          <i class="bi bi-plus-circle text-success me-2"></i>
+          Add and manage food items
+        </li>
+        <li class="feature-item mb-2">
+          <i class="bi bi-clock-history text-info me-2"></i>
+          View rescue history
+        </li>
+        <li class="feature-item mb-2">
+          <i class="bi bi-bell text-warning me-2"></i>
+          Send notifications
+        </li>
+      </ul>
+    </div>
+    <div class="col-md-6 animate-slide-in-right">
+      <div class="text-center">
+        <img th:src="@{/images/logo.png}" alt="Logo" class="img-fluid logo-animate rounded shadow">
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center mt-5">
+    <a th:href="@{/admin/homepage}" class="btn btn-primary btn-lg hover-scale">Back to Dashboard</a>
+  </div>
+</div>
+
+<div th:replace="~{fragments/footer.html}"></div>
+
+<!-- Optional: Add AOS library for scroll animations (uncomment if you want advanced scroll triggers) -->
+<!--
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script>AOS.init();</script>
+-->
+</body>
+</html>
