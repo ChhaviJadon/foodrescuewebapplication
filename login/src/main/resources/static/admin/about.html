@@ -1,32 +1,3 @@
-<!--<!DOCTYPE html>-->
-<!--<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">-->
-<!--<head th:replace="~{fragments/header.html :: head (title='Admin - About')}"></head>-->
-<!--<body>-->
-<!--<div th:insert="~{fragments/navbar.html :: navbar(role='ADMIN')}"></div>-->
-
-<!--<div class="container mt-4" sec:authorize="hasRole('ADMIN')">-->
-<!--  <h2>About Food Rescue (Admin View)</h2>-->
-<!--  <p>This app connects food donors (admins) with rescuers (users) to reduce waste. As an admin, you manage listings and monitor activity.</p>-->
-<!--  <div class="row">-->
-<!--    <div class="col-md-6">-->
-<!--      <h4>Admin Features</h4>-->
-<!--      <ul>-->
-<!--        <li>Add and manage food items</li>-->
-<!--        <li>View rescue history</li>-->
-<!--        <li>Send notifications</li>-->
-<!--      </ul>-->
-<!--    </div>-->
-<!--    <div class="col-md-6">-->
-<!--      <img th:src="@{/images/logo.png}" alt="Logo" class="img-fluid">-->
-<!--    </div>-->
-<!--  </div>-->
-<!--  <a th:href="@{/admin/homepage}" class="btn btn-primary mt-3">Back to Dashboard</a>-->
-<!--</div>-->
-
-<!--<div th:replace="~{fragments/footer.html}"></div>-->
-<!--<link th:href="@{/css/admin.css}" rel="stylesheet">-->
-<!--</body>-->
-<!--</html>-->
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{fragments/header.html :: head (title='Admin - About')}">
@@ -34,6 +5,267 @@
   <link th:href="@{/css/admin.css}" rel="stylesheet">
   <!-- Bootstrap Icons for list icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Custom CSS for enhanced styles and animations -->
+  <style>
+    /* CSS Variables for easy theming (Food Rescue theme: greens for sustainability, oranges for urgency) */
+    :root {
+      --primary-color: #28a745; /* Green for eco-friendly */
+      --secondary-color: #ffc107; /* Yellow/orange for highlights */
+      --accent-color: #17a2b8; /* Teal for info */
+      --bg-gradient: linear-gradient(135deg, #f0f8f0 0%, #e8f5e8 100%);
+      --shadow-light: 0 4px 15px rgba(40, 167, 69, 0.1);
+      --shadow-hover: 0 8px 25px rgba(40, 167, 69, 0.2);
+    }
+
+    /* Enhanced Keyframe Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInDownSmooth {
+      from {
+        opacity: 0;
+        transform: translateY(-60px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes slideInLeftStagger {
+      from {
+        opacity: 0;
+        transform: translateX(-60px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes slideInRightStagger {
+      from {
+        opacity: 0;
+        transform: translateX(60px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes logoFloat {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-10px) rotate(5deg);
+      }
+    }
+
+    @keyframes iconBounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    @keyframes buttonRipple {
+      0% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+      }
+      70% {
+        box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+      }
+    }
+
+    /* Animation Classes with Delays for Staggering */
+    .animate-fade-in {
+      animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .animate-slide-in-down {
+      animation: slideInDownSmooth 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    .animate-slide-in-left {
+      animation: slideInLeftStagger 0.9s ease-out 0.2s forwards;
+      opacity: 0; /* Initial state for delay */
+    }
+
+    .animate-slide-in-right {
+      animation: slideInRightStagger 0.9s ease-out 0.4s forwards;
+      opacity: 0; /* Initial state for delay */
+    }
+
+    .logo-animate {
+      animation: logoFloat 3s ease-in-out infinite;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .feature-item i {
+      animation: iconBounce 1.5s ease-in-out infinite;
+      transition: transform 0.3s ease;
+    }
+
+    /* Enhanced Hover Effects */
+    .hover-scale {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      background: linear-gradient(45deg, var(--primary-color), #20c997);
+    }
+
+    .hover-scale:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: var(--shadow-hover);
+      animation: buttonRipple 0.6s linear;
+    }
+
+    .hover-scale::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .hover-scale:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .feature-item {
+      transition: all 0.3s ease;
+      position: relative;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.7);
+      border-left: 4px solid transparent;
+    }
+
+    .feature-item:hover {
+      transform: translateX(10px);
+      background: linear-gradient(90deg, rgba(40, 167, 69, 0.1), rgba(255, 255, 255, 0.9));
+      border-left-color: var(--primary-color);
+      box-shadow: var(--shadow-light);
+    }
+
+    .feature-item:hover i {
+      transform: scale(1.2) rotate(10deg);
+      color: var(--primary-color) !important;
+    }
+
+    /* Enhanced Header Styles */
+    .about-header {
+      background: var(--bg-gradient);
+      padding: 30px;
+      border-radius: 15px;
+      border: 1px solid rgba(40, 167, 69, 0.2);
+      box-shadow: var(--shadow-light);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+    }
+
+    .about-header h2 {
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .feature-list {
+      font-size: 1.1rem;
+      list-style: none;
+    }
+
+    /* Page-wide Enhancements */
+    body {
+      background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .container {
+        padding: 20px;
+        margin: 10px;
+        border-radius: 10px;
+      }
+
+      .about-header {
+        padding: 20px;
+        text-align: center;
+      }
+
+      .animate-slide-in-left,
+      .animate-slide-in-right {
+        animation-delay: 0s !important; /* No stagger on mobile for better UX */
+      }
+
+      .logo-animate {
+        max-width: 150px;
+        margin: 20px auto;
+      }
+
+      .feature-item {
+        padding: 12px;
+        font-size: 1rem;
+      }
+    }
+
+    /* Smooth Scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Loading Animation for Initial Load */
+    .container > * {
+      opacity: 0;
+      animation-fill-mode: forwards;
+    }
+
+    .container > *:nth-child(1) { animation-delay: 0.1s; }
+    .container > *:nth-child(2) { animation-delay: 0.3s; }
+    .container > *:nth-child(3) { animation-delay: 0.5s; }
+  </style>
 </head>
 <body>
 <div th:insert="~{fragments/navbar.html :: navbar(role='ADMIN')}"></div>
@@ -83,3 +315,4 @@
 -->
 </body>
 </html>
+
