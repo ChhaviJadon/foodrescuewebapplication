@@ -2,8 +2,8 @@ package com.example.login.Controller;
 
 
 
-import com.example.login.dto.UserDTO;
-import com.example.login.dto.AdminDTO;
+import com.example.login.dto.userDTO;
+import com.example.login.dto.adminDTO;
 import com.example.login.model.User;
 import com.example.login.model.Admin;
 import com.example.login.service.AuthService;
@@ -31,12 +31,12 @@ public class AuthController {
     // User signup
     @GetMapping("/user/signup")
     public String showUserSignupForm(Model model) {
-        model.addAttribute("userDTO", new UserDTO());
+        model.addAttribute("userDTO", new userDTO());
         return "user/signup"; // Renders user/signup.html
     }
 
     @PostMapping("/user/signup")
-    public String signupUser (@ModelAttribute UserDTO userDTO, Model model) {
+    public String signupUser (@ModelAttribute userDTO userDTO, Model model) {
         try {
             User user = authService.signupUser (userDTO);
             model.addAttribute("message", "Signup successful! Please login.");
@@ -69,12 +69,12 @@ public class AuthController {
     // Admin signup
     @GetMapping("/admin/signup")
     public String showAdminSignupForm(Model model) {
-        model.addAttribute("adminDTO", new AdminDTO());
+        model.addAttribute("adminDTO", new adminDTO());
         return "admin/signup"; // Renders admin/signup.html
     }
 
     @PostMapping("/admin/signup")
-    public String signupAdmin(@ModelAttribute AdminDTO adminDTO, Model model) {
+    public String signupAdmin(@ModelAttribute adminDTO adminDTO, Model model) {
         try {
             Admin admin = authService.signupAdmin(adminDTO);
             model.addAttribute("message", "Admin signup successful! Please login.");

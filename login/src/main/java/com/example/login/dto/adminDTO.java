@@ -1,7 +1,6 @@
 package com.example.login.dto;
 
 
-
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
@@ -13,7 +12,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class UserDTO {
+public class adminDTO {
 
     private Long id; // Optional: for updates/retrieval
 
@@ -28,13 +27,13 @@ public class UserDTO {
     @Pattern(regexp = "^[+]?[0-9]{10,15}$", message = "Phone number must be valid (10-15 digits)")
     private String phone; // Optional for some operations
 
-    @NotBlank(message = "Password is required")
     @Size(min = 6, message = "Password must be at least 6 characters")
-    private String password; // For signup/login; can be null for updates
+    private String password; // For signup/login/settings; can be null to keep current
 
-    private String role = "USER"; // Default role; set during registration
+    private String role = "ADMIN"; // Fixed role for admins
 
-    // Additional fields if needed (e.g., address, profile picture URL)
-    private String address;
+    // Admin-specific fields (e.g., for extended permissions)
+    private boolean canManageUsers;
+    private boolean canApproveFoodPosts;
 }
 

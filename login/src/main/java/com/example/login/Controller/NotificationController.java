@@ -1,14 +1,15 @@
 package com.example.login.Controller;
 
 
-
 import com.example.login.model.Notification;
 import com.example.login.service.NotificationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
-import java.util.List;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
 public class NotificationController {
@@ -32,7 +33,7 @@ public class NotificationController {
     @GetMapping("/user/notifications")
     public String userNotifications(Model model) {
         Long userId = 1L; // From session
-        List<Notification> notifications = notificationService.getUserNotifications(userId);
+        Object notifications = notificationService.getUserNotifications(userId);
         long unreadCount = notificationService.getUnreadCount(userId);
         model.addAttribute("notifications", notifications);
         model.addAttribute("unreadCount", unreadCount);

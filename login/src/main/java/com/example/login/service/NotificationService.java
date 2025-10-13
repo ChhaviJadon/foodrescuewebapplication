@@ -1,11 +1,10 @@
 package com.example.login.service;
 
-
 import com.example.login.model.Notification;
 import com.example.login.repository.NotificationRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import java.util.List;
+
 import java.util.Optional;
 
 @Service
@@ -20,12 +19,9 @@ public class NotificationService {
         return notificationRepository.save(notification);
     }
 
-    // Get notifications for a user
-    public List<Notification> getUserNotificationService(Long userId) {
-        return (List<Notification>) notificationRepository.findByUserIdOrderByCreatedAtDesc(userId);
-    }
-
-    private void IdOrderByCreatedAtDesc(Long userId) {
+    // Get notifications for a user (ordered by latest first)
+    public Object getUserNotifications(Long userId) {
+        return notificationRepository.findByUserIdOrderByCreatedAtDesc(userId);
     }
 
     // Mark notification as read
@@ -45,7 +41,7 @@ public class NotificationService {
         return notificationRepository.countByUserIdAndReadFalse(userId);
     }
 
-    // Delete notification
+    // Delete a specific notification for a user
     public void deleteNotification(Long notificationId, Long userId) {
         Optional<Notification> notification = notificationRepository.findByIdAndUserId(notificationId, userId);
         if (notification.isPresent()) {
@@ -54,9 +50,4 @@ public class NotificationService {
             throw new RuntimeException("Notification not found or access denied");
         }
     }
-
-    public List<Notification> getUserNotifications(Long userId) {
-        return List.of();
-    }
 }
-
