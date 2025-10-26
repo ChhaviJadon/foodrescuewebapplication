@@ -1,8 +1,171 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/header.html :: head (title='Explore Food Rescues')}"></head>
+<head th:replace="~{fragments/header.html :: head (title='Explore Food Rescues')}">
+    <style>
+        body {
+          font-family: 'Inter', sans-serif;
+          background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+          min-height: 100vh;
+          margin: 0;
+          padding-bottom: 50px;
+          overflow-x: hidden;
+          position: relative;
+        }
+
+        h2 {
+          color: #7c3aed;
+          text-align: center;
+          margin-bottom: 30px;
+          font-weight: 700;
+          animation: fadeInDown 0.8s ease forwards;
+        }
+
+        .input-group input {
+          border-radius: 8px 0 0 8px;
+          border: 1px solid #d8b4fe;
+          transition: box-shadow 0.3s ease;
+        }
+        .input-group input:focus {
+          box-shadow: 0 0 10px rgba(124, 58, 237, 0.3);
+          outline: none;
+        }
+        .input-group button {
+          border-radius: 0 8px 8px 0;
+          border: 1px solid #7c3aed;
+          background-color: #7c3aed;
+          color: #fff;
+          transition: all 0.3s ease;
+        }
+        .input-group button:hover {
+          background-color: #6d28d9;
+          border-color: #6d28d9;
+          transform: scale(1.05);
+        }
+
+        .card {
+          border: none;
+          border-radius: 15px;
+          overflow: hidden;
+          box-shadow: 0 6px 18px rgba(124, 58, 237, 0.15);
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+          animation: fadeInUp 0.8s ease forwards;
+          position: relative;
+          z-index: 2;
+        }
+        .card:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 12px 25px rgba(124, 58, 237, 0.25);
+        }
+        .card-img-top {
+          height: 180px;
+          object-fit: cover;
+        }
+
+        .food-title {
+          color: #5b21b6;
+          font-weight: 700;
+          font-size: 1.1rem;
+          margin-bottom: 5px;
+        }
+        .food-description {
+          color: #4b5563;
+          font-size: 0.95rem;
+          min-height: 50px;
+        }
+        .food-detail {
+          font-size: 0.9rem;
+          margin-bottom: 5px;
+        }
+        .food-detail i {
+          color: #7c3aed;
+          margin-right: 5px;
+        }
+
+        .badge {
+          font-size: 0.8rem;
+          font-weight: 500;
+          margin-right: 5px;
+          background-color: #e9d5ff;
+          color: #7c3aed;
+        }
+
+        .btn-rescue {
+          background-color: #c4b5fd;
+          border-color: #a78bfa;
+          color: #4c1d95;
+          font-weight: 600;
+          transition: all 0.3s ease;
+          margin-top: 10px;
+          width: 100%;
+        }
+        .btn-rescue:hover {
+          background-color: #a78bfa;
+          border-color: #7c3aed;
+          color: #fff;
+          transform: scale(1.05);
+        }
+
+        .pagination .page-link {
+          border-radius: 50%;
+          color: #7c3aed;
+          border: none;
+          transition: all 0.3s ease;
+        }
+        .pagination .page-link:hover {
+          background-color: #7c3aed;
+          color: #fff;
+          transform: scale(1.1);
+        }
+
+        .alert {
+          border-radius: 12px;
+          box-shadow: 0 4px 16px rgba(124, 58, 237, 0.1);
+          font-weight: 500;
+          animation: fadeIn 0.8s ease forwards;
+        }
+
+        .bubble {
+          position: absolute;
+          background: rgba(196, 181, 253, 0.2);
+          border-radius: 50%;
+          animation: floatUp linear infinite, pulse 6s ease-in-out infinite, rotateBubble 20s linear infinite;
+          pointer-events: none;
+          z-index: 1;
+        }
+
+        @keyframes floatUp {
+          0% { transform: translateY(100vh) scale(0.5); }
+          100% { transform: translateY(-10vh) scale(1); }
+        }
+        @keyframes pulse {
+          0%, 100% { transform: scale(0.8); }
+          50% { transform: scale(1.2); }
+        }
+        @keyframes rotateBubble {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media(max-width: 576px){
+          .card { margin-bottom: 15px; }
+          .pagination .page-link { padding: 5px; }
+        }
+    </style>
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+</head>
 <body>
 <div th:insert="~{fragments/navbar.html :: navbar(role='USER')}"></div>
+
+<!-- Floating Bubbles -->
+<div class="bubble" style="width:60px; height:60px; left:5%; animation-duration:12s;"></div>
+<div class="bubble" style="width:80px; height:80px; left:25%; animation-duration:18s;"></div>
+<div class="bubble" style="width:50px; height:50px; left:45%; animation-duration:15s;"></div>
+<div class="bubble" style="width:90px; height:90px; left:65%; animation-duration:20s;"></div>
+<div class="bubble" style="width:40px; height:40px; left:85%; animation-duration:10s;"></div>
 
 <div class="container mt-4">
     <h2>Explore Available Food</h2>
@@ -14,21 +177,27 @@
     </form>
 
     <div th:if="${foods.isEmpty()}" class="alert alert-info">No food items found.</div>
+
     <div class="row">
         <div th:each="food : ${foods}" class="col-md-4 mb-3">
-            <div class="card">
+            <div class="card p-2">
                 <img th:src="${food.imageUrl ?: '/images/food1.jpg'}" class="card-img-top" alt="Food">
                 <div class="card-body">
-                    <h5 th:text="${food.title}">Title</h5>
-                    <p th:text="${food.description}">Desc</p>
-                    <p class="text-muted">Location: <span th:text="${food.location}">Loc</span></p>
-                    <a th:href="@{/food/view/{id}(id=${food.id})}" class="btn btn-success">Rescue Now</a>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h5 class="food-title" th:text="${food.title}">Food Title</h5>
+                        <span class="badge">Available</span>
+                    </div>
+                    <p class="food-description" th:text="${food.description}">Food description goes here.</p>
+                    <div class="food-detail"><i class="bi bi-geo-alt-fill"></i><span th:text="${food.location}">City</span></div>
+                    <div class="food-detail"><i class="bi bi-cup-fill"></i>Quantity: <span th:text="${food.quantity}">5 kg</span></div>
+                    <div class="food-detail"><i class="bi bi-calendar-event-fill"></i>Expires: <span th:text="${food.expiryDate}">2025-11-01</span></div>
+                    <a th:href="@{/food/view/{id}(id=${food.id})}" class="btn btn-rescue">Rescue Now</a>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Pagination (implement in controller) -->
+    <!-- Pagination -->
     <nav th:if="${totalPages > 1}" aria-label="Pagination">
         <ul class="pagination justify-content-center">
             <li class="page-item" th:each="i : ${#numbers.sequence(1, totalPages)}">
@@ -39,6 +208,5 @@
 </div>
 
 <div th:replace="~{fragments/footer.html}"></div>
-<link th:href="@{/css/home.css}" rel="stylesheet">
 </body>
 </html>
