@@ -1,10 +1,10 @@
-package com.example.login.repository;
+package com.example.login.Repository;
 
 // src/main/java/com/example/foodrescue/repository/AdminRepository.java
 
 
 
-import com.example.login.model.Admin;
+import com.example.login.Model.Admin;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

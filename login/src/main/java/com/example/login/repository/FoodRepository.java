@@ -1,4 +1,4 @@
-package com.example.login.repository;
+package com.example.login.Repository;
 
 // src/main/java/com/example/foodrescue/repository/FoodRepository.java
 
@@ -46,9 +46,9 @@ package com.example.login.repository;
 //}
 
 
-import com.example.login.model.FoodCategory;
-import com.example.login.model.Fooditem;
-import com.example.login.model.FoodStatus;
+import com.example.login.Model.FoodCategory;
+import com.example.login.Model.Fooditem;
+import com.example.login.Model.FoodStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

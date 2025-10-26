@@ -1,10 +1,7 @@
-package com.example.login.repository;
+package com.example.login.Repository;
 
 // src/main/java/com/example/foodrescue/repository/FeedbackRepository.java
-
-
-
-import com.example.login.model.Feedback;
+import com.example.login.Model.Feedback;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

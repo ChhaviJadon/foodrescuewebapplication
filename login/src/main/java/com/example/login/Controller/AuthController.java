@@ -2,11 +2,10 @@ package com.example.login.Controller;
 
 
 
-import com.example.login.dto.UserDTO;
 import com.example.login.dto.AdminDTO;
-import com.example.login.model.User;
-import com.example.login.model.Admin;
-import com.example.login.service.AuthService;
+import com.example.login.Model.User;
+import com.example.login.Model.Admin;
+import com.example.login.Service.AuthService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -28,31 +27,6 @@ public class AuthController {
         return "role-selection"; // Renders role-selection.html
     }
 
-    // User signup
-    @GetMapping("/user/signup")
-    public String showUserSignupForm(Model model) {
-        model.addAttribute("userDTO", new UserDTO());
-        return "user/signup"; // Renders user/signup.html
-    }
-
-    @PostMapping("/user/signup")
-    public String signupUser (@ModelAttribute UserDTO userDTO, Model model) {
-        try {
-            User user = authService.signupUser (userDTO);
-            model.addAttribute("message", "Signup successful! Please login.");
-            return "user/login"; // Redirect to login after signup
-        } catch (RuntimeException e) {
-            model.addAttribute("error", e.getMessage());
-            return "user/signup";
-        }
-    }
-
-    // User login
-    @GetMapping("/user/login")
-    public String showUserLoginForm() {
-        return "user/login"; // Renders user/login.html
-    }
-
     @PostMapping("/user/login")
     public String loginUser (@RequestParam String email, @RequestParam String password, Model model) {
         Optional<User> user = authService.loginUser (email, password);
@@ -64,13 +38,6 @@ public class AuthController {
             model.addAttribute("error", "Invalid credentials");
             return "user/login";
         }
-    }
-
-    // Admin signup
-    @GetMapping("/admin/signup")
-    public String showAdminSignupForm(Model model) {
-        model.addAttribute("adminDTO", new AdminDTO());
-        return "admin/signup"; // Renders admin/signup.html
     }
 
     @PostMapping("/admin/signup")

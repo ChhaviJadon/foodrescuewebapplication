@@ -1,11 +1,8 @@
 package com.example.login.Controller;
 
-
-
-
 import com.example.login.dto.FoodDTO;
-import com.example.login.model.Fooditem;
-import com.example.login.service.FoodService;
+import com.example.login.Model.Fooditem;
+import com.example.login.Service.FoodService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;

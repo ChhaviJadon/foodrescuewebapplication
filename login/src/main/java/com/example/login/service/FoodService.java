@@ -1,14 +1,10 @@
-package com.example.login.service;
+package com.example.login.Service;
 
-
-
-
-import com.example.login.model.FoodStatus;
-import com.example.login.model.Fooditem;
-import com.example.login.repository.FoodRepository;
+import com.example.login.Model.FoodStatus;
+import com.example.login.Model.Fooditem;
+import com.example.login.Repository.FoodRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;

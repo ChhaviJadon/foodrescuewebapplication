@@ -1,318 +1,334 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{fragments/header.html :: head (title='Admin - About')}">
-  <!-- Additional admin-specific CSS -->
-  <link th:href="@{/css/admin.css}" rel="stylesheet">
-  <!-- Bootstrap Icons for list icons -->
+  <!-- Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
 
-  <!-- Custom CSS for enhanced styles and animations -->
+  <!-- Embedded CSS: floating bubbles, glass card, animations -->
   <style>
-    /* CSS Variables for easy theming (Food Rescue theme: greens for sustainability, oranges for urgency) */
-    :root {
-      --primary-color: #28a745; /* Green for eco-friendly */
-      --secondary-color: #ffc107; /* Yellow/orange for highlights */
-      --accent-color: #17a2b8; /* Teal for info */
-      --bg-gradient: linear-gradient(135deg, #f0f8f0 0%, #e8f5e8 100%);
-      --shadow-light: 0 4px 15px rgba(40, 167, 69, 0.1);
-      --shadow-hover: 0 8px 25px rgba(40, 167, 69, 0.2);
+    /* --------- Base --------- */
+    :root{
+      --bg:#f6f9fb;
+      --glass-bg: rgba(255,255,255,0.65);
+      --accent: #4f46e5; /* indigo */
+      --accent-2: #06b6d4; /* teal */
+      --muted: #6b7280;
+      --card-shadow: 0 8px 24px rgba(31,41,55,0.08);
+      --glass-border: rgba(255,255,255,0.65);
     }
 
-    /* Enhanced Keyframe Animations */
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--bg);
+      color: #0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
     }
 
-    @keyframes slideInDownSmooth {
-      from {
-        opacity: 0;
-        transform: translateY(-60px) scale(0.95);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    @keyframes slideInLeftStagger {
-      from {
-        opacity: 0;
-        transform: translateX(-60px) scale(0.95);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0) scale(1);
-      }
-    }
-
-    @keyframes slideInRightStagger {
-      from {
-        opacity: 0;
-        transform: translateX(60px) scale(0.95);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0) scale(1);
-      }
-    }
-
-    @keyframes logoFloat {
-      0%, 100% {
-        transform: translateY(0px) rotate(0deg);
-      }
-      50% {
-        transform: translateY(-10px) rotate(5deg);
-      }
-    }
-
-    @keyframes iconBounce {
-      0%, 100% {
-        transform: translateY(0);
-      }
-      50% {
-        transform: translateY(-5px);
-      }
-    }
-
-    @keyframes buttonRipple {
-      0% {
-        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
-      }
-      70% {
-        box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
-      }
-      100% {
-        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
-      }
-    }
-
-    /* Animation Classes with Delays for Staggering */
-    .animate-fade-in {
-      animation: fadeInUp 1s ease-out forwards;
-    }
-
-    .animate-slide-in-down {
-      animation: slideInDownSmooth 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-    }
-
-    .animate-slide-in-left {
-      animation: slideInLeftStagger 0.9s ease-out 0.2s forwards;
-      opacity: 0; /* Initial state for delay */
-    }
-
-    .animate-slide-in-right {
-      animation: slideInRightStagger 0.9s ease-out 0.4s forwards;
-      opacity: 0; /* Initial state for delay */
-    }
-
-    .logo-animate {
-      animation: logoFloat 3s ease-in-out infinite;
-      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    }
-
-    .feature-item i {
-      animation: iconBounce 1.5s ease-in-out infinite;
-      transition: transform 0.3s ease;
-    }
-
-    /* Enhanced Hover Effects */
-    .hover-scale {
-      position: relative;
+    /* --------- Animated Background: floating circular bubbles --------- */
+    .bg-shapes {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
       overflow: hidden;
-      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-      background: linear-gradient(45deg, var(--primary-color), #20c997);
+      pointer-events: none;
     }
-
-    .hover-scale:hover {
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: var(--shadow-hover);
-      animation: buttonRipple 0.6s linear;
-    }
-
-    .hover-scale::before {
-      content: '';
+    .bg-shapes .bubble {
       position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 0;
-      height: 0;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.5);
-      transform: translate(-50%, -50%);
-      transition: width 0.6s, height 0.6s;
+      filter: blur(10px);
+      opacity: 0.28;
+      transform: translate3d(0,0,0);
+      animation: floatUp linear infinite;
+      mix-blend-mode: screen;
     }
 
-    .hover-scale:hover::before {
-      width: 300px;
-      height: 300px;
+    /* Many bubbles with varied sizes, colors, positions and speeds */
+    .bubble.b1{ width:240px; height:240px; left: -5%; top: 60%; background: radial-gradient(circle at 30% 30%, rgba(79,70,229,0.9), rgba(79,70,229,0.4)); animation-duration: 18s; animation-delay: 0s; }
+    .bubble.b2{ width:160px; height:160px; left: 10%; top: 10%; background: radial-gradient(circle at 30% 30%, rgba(6,182,212,0.95), rgba(6,182,212,0.35)); animation-duration: 20s; animation-delay: 2s; }
+    .bubble.b3{ width:300px; height:300px; right: -8%; bottom: 5%; background: radial-gradient(circle at 30% 30%, rgba(79,70,229,0.8), rgba(6,182,212,0.25)); animation-duration: 26s; animation-delay: 5s; opacity:0.22; filter: blur(16px); }
+    .bubble.b4{ width:120px; height:120px; left: 70%; top: 20%; background: radial-gradient(circle at 30% 30%, rgba(79,70,229,0.85), rgba(6,182,212,0.28)); animation-duration: 15s; animation-delay: 1s; }
+    .bubble.b5{ width:80px; height:80px; left: 50%; top: 75%; background: radial-gradient(circle at 30% 30%, rgba(6,182,212,0.9), rgba(79,70,229,0.25)); animation-duration: 22s; animation-delay: 3s; }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(20px) scale(1); opacity: 0.18; }
+      50%  { transform: translateY(-30px) scale(1.03); opacity: 0.36; }
+      100% { transform: translateY(20px) scale(1); opacity: 0.18; }
     }
 
-    .feature-item {
-      transition: all 0.3s ease;
-      position: relative;
-      padding: 15px;
-      margin-bottom: 10px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.7);
-      border-left: 4px solid transparent;
+    /* --------- Page content container with glass effect --------- */
+    .page-wrap {
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 48px 20px;
     }
 
-    .feature-item:hover {
-      transform: translateX(10px);
-      background: linear-gradient(90deg, rgba(40, 167, 69, 0.1), rgba(255, 255, 255, 0.9));
-      border-left-color: var(--primary-color);
-      box-shadow: var(--shadow-light);
-    }
-
-    .feature-item:hover i {
-      transform: scale(1.2) rotate(10deg);
-      color: var(--primary-color) !important;
-    }
-
-    /* Enhanced Header Styles */
-    .about-header {
-      background: var(--bg-gradient);
-      padding: 30px;
-      border-radius: 15px;
-      border: 1px solid rgba(40, 167, 69, 0.2);
-      box-shadow: var(--shadow-light);
+    .glass {
+      width:100%;
+      max-width:980px;
+      background: var(--glass-bg);
+      border-radius: 16px;
+      padding: 34px;
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(255,255,255,0.6);
+      backdrop-filter: blur(8px) saturate(120%);
+      -webkit-backdrop-filter: blur(8px) saturate(120%);
       position: relative;
       overflow: hidden;
     }
 
-    .about-header::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+    /* subtle top gradient line */
+    .glass:before{
+      content:"";
+      position:absolute;
+      left:0; right:0; top:0;
+      height:2px;
+      background: linear-gradient(90deg,var(--accent), var(--accent-2));
+      opacity:0.12;
     }
 
-    .about-header h2 {
-      position: relative;
-      z-index: 1;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    /* Header */
+    .about-header h2{
+      margin:0 0 8px 0;
+      font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+      color: #0b1220;
+      letter-spacing: -0.2px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .about-header p.lead{
+      margin:0;
+      color: var(--muted);
+      font-size: 1rem;
     }
 
-    .feature-list {
-      font-size: 1.1rem;
-      list-style: none;
+    /* layout */
+    .content-row {
+      display:flex;
+      gap:28px;
+      align-items:center;
+      margin-top:28px;
+      flex-wrap:wrap;
     }
 
-    /* Page-wide Enhancements */
-    body {
-      background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    .features {
+      flex:1 1 360px;
+      min-width:280px;
+    }
+    .visual {
+      width:320px;
+      flex:0 0 320px;
+      min-width:220px;
     }
 
-    .container {
-      background: rgba(255, 255, 255, 0.95);
-      border-radius: 20px;
-      padding: 30px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-      backdrop-filter: blur(10px);
+    /* Feature cards (glow on hover) */
+    .feature-list{
+      list-style:none;
+      padding:0;
+      margin: 16px 0 0 0;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:12px;
     }
 
-    /* Responsive Design */
-    @media (max-width: 768px) {
-      .container {
-        padding: 20px;
-        margin: 10px;
-        border-radius: 10px;
-      }
-
-      .about-header {
-        padding: 20px;
-        text-align: center;
-      }
-
-      .animate-slide-in-left,
-      .animate-slide-in-right {
-        animation-delay: 0s !important; /* No stagger on mobile for better UX */
-      }
-
-      .logo-animate {
-        max-width: 150px;
-        margin: 20px auto;
-      }
-
-      .feature-item {
-        padding: 12px;
-        font-size: 1rem;
-      }
+    .feature-item{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:14px 12px;
+      border-radius:12px;
+      background: rgba(255,255,255,0.6);
+      border: 1px solid rgba(11,20,32,0.04);
+      box-shadow: 0 6px 18px rgba(11,20,32,0.03);
+      transition: transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s ease, background .28s ease;
+      cursor: default;
+    }
+    .feature-item i{
+      font-size:1.25rem;
+      width:40px;
+      height:40px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:10px;
+      color:white;
+      background: linear-gradient(180deg,var(--accent), var(--accent-2));
+      box-shadow: 0 6px 12px rgba(79,70,229,0.12), inset 0 -6px 12px rgba(0,0,0,0.06);
+    }
+    .feature-item .text{
+      font-weight:600;
+      color: #06203a;
+      font-size:0.98rem;
+    }
+    .feature-item .sub{
+      display:block;
+      font-size:0.86rem;
+      color:var(--muted);
+      font-weight:500;
     }
 
-    /* Smooth Scrolling */
-    html {
-      scroll-behavior: smooth;
+    .feature-item:hover{
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: 0 14px 40px rgba(11,20,32,0.09);
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.7));
     }
 
-    /* Loading Animation for Initial Load */
-    .container > * {
-      opacity: 0;
-      animation-fill-mode: forwards;
+    /* Logo / visual */
+    .visual .logo {
+      width:160px;
+      height:160px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+      box-shadow: 0 10px 30px rgba(11,20,32,0.06);
+      border: 1px solid rgba(11,20,32,0.03);
+    }
+    .visual img {
+      max-width:120px;
+      max-height:120px;
+      display:block;
     }
 
-    .container > *:nth-child(1) { animation-delay: 0.1s; }
-    .container > *:nth-child(2) { animation-delay: 0.3s; }
-    .container > *:nth-child(3) { animation-delay: 0.5s; }
+    /* CTA */
+    .cta {
+      margin-top:26px;
+      text-align:center;
+    }
+    .btn-primary {
+      --btn-bg: linear-gradient(90deg,var(--accent),var(--accent-2));
+      display:inline-block;
+      padding: 12px 22px;
+      font-size:1rem;
+      border-radius:12px;
+      color:white;
+      text-decoration:none;
+      background: var(--btn-bg);
+      box-shadow: 0 10px 30px rgba(79,70,229,0.12);
+      transition: transform .25s ease, box-shadow .25s ease;
+      border: none;
+    }
+    .btn-primary:hover{
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 20px 50px rgba(79,70,229,0.16);
+    }
+
+    /* subtle small pulse on hover */
+    .btn-primary:active{ transform: translateY(-2px) scale(0.995); }
+
+    /* --------- Reveal & Stagger Animations (AOS-like) --------- */
+    .reveal {
+      opacity:0;
+      transform: translateY(18px);
+      animation: revealUp 0.9s cubic-bezier(.2,.9,.2,1) forwards;
+    }
+    @keyframes revealUp {
+      to { opacity:1; transform: translateY(0); }
+    }
+    /* stagger delays for feature items */
+    .feature-item:nth-child(1){ animation: revealUp .8s .12s both; }
+    .feature-item:nth-child(2){ animation: revealUp .8s .22s both; }
+    .feature-item:nth-child(3){ animation: revealUp .8s .32s both; }
+    .about-header{ animation: revealUp .9s .05s both; }
+    .visual{ animation: revealUp .9s .18s both; }
+    .cta{ animation: revealUp .9s .38s both; }
+
+    /* Responsive */
+    @media (max-width:860px){
+      .content-row{ gap:18px; }
+      .visual{ order:-1; margin-bottom:12px; width:100%; text-align:center; }
+      .glass{ padding:22px; }
+    }
+    @media (max-width:420px){
+      .glass{ padding:16px; border-radius:12px; }
+      .feature-item{ padding:12px; }
+      .visual .logo{ width:140px; height:140px; }
+    }
   </style>
 </head>
 <body>
-<div th:insert="~{fragments/navbar.html :: navbar(role='ADMIN')}"></div>
-
-<div class="container mt-4 animate-fade-in" sec:authorize="hasRole('ADMIN')">
-  <div class="about-header animate-slide-in-down">
-    <h2 class="text-primary mb-4">About Food Rescue (Admin View)</h2>
-    <p class="lead">This app connects food donors (admins) with rescuers (users) to reduce waste. As an admin, you manage listings and monitor activity.</p>
-  </div>
-
-  <div class="row mt-5">
-    <div class="col-md-6 animate-slide-in-left">
-      <h4 class="text-secondary mb-3">Admin Features</h4>
-      <ul class="list-unstyled feature-list">
-        <li class="feature-item mb-2">
-          <i class="bi bi-plus-circle text-success me-2"></i>
-          Add and manage food items
-        </li>
-        <li class="feature-item mb-2">
-          <i class="bi bi-clock-history text-info me-2"></i>
-          View rescue history
-        </li>
-        <li class="feature-item mb-2">
-          <i class="bi bi-bell text-warning me-2"></i>
-          Send notifications
-        </li>
-      </ul>
-    </div>
-    <div class="col-md-6 animate-slide-in-right">
-      <div class="text-center">
-        <img th:src="@{/images/logo.png}" alt="Logo" class="img-fluid logo-animate rounded shadow">
-      </div>
-    </div>
-  </div>
-
-  <div class="text-center mt-5">
-    <a th:href="@{/admin/homepage}" class="btn btn-primary btn-lg hover-scale">Back to Dashboard</a>
-  </div>
+<!-- Floating circular bubbles background (option A) -->
+<div class="bg-shapes" aria-hidden="true">
+  <div class="bubble b1"></div>
+  <div class="bubble b2"></div>
+  <div class="bubble b3"></div>
+  <div class="bubble b4"></div>
+  <div class="bubble b5"></div>
 </div>
 
-<div th:replace="~{fragments/footer.html}"></div>
+<div th:insert="~{fragments/navbar.html :: navbar(role='ADMIN')}"></div>
 
-<!-- Optional: Add AOS library for scroll animations (uncomment if you want advanced scroll triggers) -->
-<!--
-<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-<script>AOS.init();</script>
--->
+<main class="page-wrap">
+  <section class="glass" sec:authorize="hasRole('ADMIN')" role="region" aria-labelledby="about-heading">
+
+    <header class="about-header">
+      <h2 id="about-heading">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" style="margin-right:8px" aria-hidden="true" focusable="false">
+          <rect width="24" height="24" rx="6" fill="url(#g)"></rect>
+          <defs>
+            <linearGradient id="g" x1="0" x2="1">
+              <stop stop-color="#4f46e5"/>
+              <stop offset="1" stop-color="#06b6d4"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        About Food Rescue (Admin View)
+      </h2>
+      <p class="lead">Connects food donors (admins) with rescuers (users) to reduce waste. Manage listings, monitor rescues, and keep the community informed.</p>
+    </header>
+
+    <div class="content-row">
+      <!-- Features -->
+      <div class="features">
+        <h4 class="text-secondary" style="margin:0 0 8px 0; color:#0b1220; font-weight:700;">Admin Features</h4>
+
+        <ul class="feature-list" aria-hidden="false">
+          <li class="feature-item reveal" role="article">
+            <i class="bi bi-plus-circle" aria-hidden="true"></i>
+            <div>
+              <span class="text">Add & manage food items</span>
+              <span class="sub">Create listings with details, quantity & pickup info</span>
+            </div>
+          </li>
+
+          <li class="feature-item reveal" role="article">
+            <i class="bi bi-clock-history" aria-hidden="true"></i>
+            <div>
+              <span class="text">View rescue history</span>
+              <span class="sub">Audit past rescues and monitor status changes</span>
+            </div>
+          </li>
+
+          <li class="feature-item reveal" role="article">
+            <i class="bi bi-bell" aria-hidden="true"></i>
+            <div>
+              <span class="text">Send notifications</span>
+              <span class="sub">Notify users about urgent pickups or schedule updates</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Visual / logo -->
+      <div class="visual reveal" aria-hidden="true">
+        <div class="logo" title="Food Rescue logo">
+          <img th:src="@{/images/logo.png}" alt="Food Rescue logo">
+        </div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <a th:href="@{/admin/homepage}" class="btn-primary" role="button">Back to Dashboard</a>
+    </div>
+  </section>
+</main>
+
+<div th:replace="~{fragments/footer.html}"></div>
 </body>
 </html>
-

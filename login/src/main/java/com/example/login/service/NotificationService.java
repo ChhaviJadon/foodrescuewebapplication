@@ -1,8 +1,8 @@
-package com.example.login.service;
+package com.example.login.Service;
 
 
-import com.example.login.model.Notification;
-import com.example.login.repository.NotificationRepository;
+import com.example.login.Model.Notification;
+import com.example.login.Repository.NotificationRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.List;
@@ -22,7 +22,8 @@ public class NotificationService {
 
     // Get notifications for a user
     public List<Notification> getUserNotificationService(Long userId) {
-        return (List<Notification>) notificationRepository.findByUserIdOrderByCreatedAtDesc(userId);
+        List<Notification> byUserIdOrderByCreatedAtDesc = (List<Notification>) notificationRepository.findByUserIdOrderByCreatedAtDesc(userId);
+        return byUserIdOrderByCreatedAtDesc;
     }
 
     private void IdOrderByCreatedAtDesc(Long userId) {

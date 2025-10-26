@@ -8,6 +8,16 @@
       </list>
     </option>
   </component>
+  <component name="ProjectResources">
+    <resource url="XML Catalogs" location="$PROJECT_DIR$" />
+    <resource url="XmlFile:XMLSchema-datatypes.xsd" location="$PROJECT_DIR$" />
+    <resource url="XmlFile:jfc.xsd" location="$PROJECT_DIR$" />
+    <resource url="XmlFile:xhtml-datatypes-1.xsd" location="$PROJECT_DIR$" />
+    <resource url="XmlFile:xhtml1-transitional.xsd" location="$PROJECT_DIR$" />
+    <resource url="XmlFile:xml-events-1.xsd" location="$PROJECT_DIR$" />
+    <resource url="http://www.thymeleaf.org" location="$PROJECT_DIR$" />
+    <resource url="http://www.thymeleaf.org/extras/spring-security" location="$PROJECT_DIR$" />
+  </component>
   <component name="ProjectRootManager" version="2" languageLevel="JDK_24" default="true" project-jdk-name="openjdk-24" project-jdk-type="JavaSDK">
     <output url="file://$PROJECT_DIR$/out" />
   </component>

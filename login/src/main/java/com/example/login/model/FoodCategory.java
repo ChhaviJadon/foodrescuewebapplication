@@ -1,4 +1,4 @@
-package com.example.login.model;
+package com.example.login.Model;
 
 // Supporting enums (add these in the same package or a separate enums package)
 public enum FoodCategory {

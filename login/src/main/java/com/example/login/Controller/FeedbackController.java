@@ -1,9 +1,7 @@
 package com.example.login.Controller;
 
-
-
-import com.example.login.model.Feedback;
-import com.example.login.service.FeedbackService;
+import com.example.login.Model.Feedback;
+import com.example.login.Service.FeedbackService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;

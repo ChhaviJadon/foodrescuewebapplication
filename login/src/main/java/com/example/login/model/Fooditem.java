@@ -1,4 +1,4 @@
-package com.example.login.model;
+package com.example.login.Model;
 
 // src/main/java/com/example/foodrescue/entity/Fooditem.java
 

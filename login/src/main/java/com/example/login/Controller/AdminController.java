@@ -1,9 +1,6 @@
 package com.example.login.Controller;
-
-
-
-import com.example.login.model.Admin;
-import com.example.login.service.AdminService;
+import com.example.login.Model.Admin;
+import com.example.login.Service.AdminService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;

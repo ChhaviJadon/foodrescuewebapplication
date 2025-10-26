@@ -1,9 +1,6 @@
-package com.example.login.model;
+package com.example.login.Model;
 
 // src/main/java/com/example/foodrescue/entity/Feedback.java
-
-
-
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
@@ -119,4 +116,3 @@ public class Feedback {
     public void setUserId(Long userId) {
     }
 }
-

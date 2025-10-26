@@ -1,6 +1,98 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-<head th:replace="~{fragments/header.html :: head (title='Admin - Settings')}"></head>
+<head th:replace="~{fragments/header.html :: head (title='Admin - Settings')}">
+  <title>Admin - Settings</title>
+  <style>
+    /* --- General Styling --- */
+
+    /* Basic body and container setup */
+    body {
+        background-color: #f8f9fa; /* Light gray background */
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #343a40; /* Darker text for readability */
+    }
+
+    /* Ensure the main content container is centered and has some breathing room */
+    .container {
+        max-width: 800px; /* Limit the max width for better form presentation */
+        margin-top: 2rem !important; /* Overrides the mt-4 margin from Bootstrap */
+        padding: 1.5rem;
+        background-color: #ffffff; /* White background for the main content box */
+        border-radius: 8px; /* Slightly rounded corners */
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Soft shadow */
+    }
+
+    /* --- Heading --- */
+    h2 {
+        color: #007bff; /* Primary blue color for the heading */
+        border-bottom: 2px solid #e9ecef; /* Light separator line */
+        padding-bottom: 0.5rem;
+        margin-bottom: 1.5rem;
+        font-weight: 600;
+    }
+
+    /* --- Form Styling --- */
+
+    /* General form control focus state for a nicer effect */
+    .form-control:focus {
+        border-color: #80bdff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+
+    /* Label styling for better clarity */
+    .form-label {
+        font-weight: 500;
+        color: #495057;
+        margin-bottom: 0.25rem;
+        display: block; /* Ensure label takes up full width */
+    }
+
+    /* --- Buttons --- */
+
+    /* Primary button styling */
+    .btn-primary {
+        background-color: #007bff;
+        border-color: #007bff;
+        transition: all 0.2s ease-in-out;
+    }
+
+    .btn-primary:hover {
+        background-color: #0056b3;
+        border-color: #0056b3;
+        transform: translateY(-1px); /* Slight lift on hover */
+    }
+
+    /* Secondary button styling (Back to Dashboard) */
+    .btn-secondary {
+        background-color: #6c757d;
+        border-color: #6c757d;
+        transition: all 0.2s ease-in-out;
+    }
+
+    .btn-secondary:hover {
+        background-color: #5a6268;
+        border-color: #545b62;
+    }
+
+    /* --- Alert Messages --- */
+
+    /* Style for the success alert message */
+    .alert-success {
+        background-color: #d4edda;
+        color: #155724;
+        border-color: #c3e6cb;
+        padding: 0.75rem 1.25rem;
+        border-radius: 0.25rem;
+    }
+
+    /* --- Utility/Layout --- */
+
+    /* Add space below the form before the success message or back button */
+    form {
+        margin-bottom: 1.5rem;
+    }
+  </style>
+</head>
 <body>
 <div th:insert="~{fragments/navbar.html :: navbar(role='ADMIN')}"></div>
 
@@ -31,6 +123,5 @@
 </div>
 
 <div th:replace="~{fragments/footer.html}"></div>
-<link th:href="@{/css/admin.css}" rel="stylesheet">
 </body>
 </html>

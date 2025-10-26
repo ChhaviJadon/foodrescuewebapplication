@@ -2,8 +2,8 @@ package com.example.login.Controller;
 
 
 
-import com.example.login.model.Notification;
-import com.example.login.service.NotificationService;
+import com.example.login.Model.Notification;
+import com.example.login.Service.NotificationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;

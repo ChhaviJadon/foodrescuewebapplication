@@ -1,4 +1,4 @@
-package com.example.login.model;
+package com.example.login.Model;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;

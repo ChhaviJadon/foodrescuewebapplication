@@ -1,15 +1,14 @@
-package com.example.login.repository;
+package com.example.login.Repository;
 
 // src/main/java/com/example/foodrescue/repository/NotificationRepository.java
 
 
 
-import com.example.login.model.Notification;
+import com.example.login.Model.Notification;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
-
 import java.util.List;
 import java.util.Optional;
 

@@ -1,13 +1,11 @@
-package com.example.login.service;
-
-
+package com.example.login.Service;
 
 import com.example.login.dto.UserDTO;
 import com.example.login.dto.AdminDTO;
-import com.example.login.model.User;
-import com.example.login.model.Admin;
-import com.example.login.repository.UserRepository;
-import com.example.login.repository.AdminRepository;
+import com.example.login.Model.User;
+import com.example.login.Model.Admin;
+import com.example.login.Repository.UserRepository;
+import com.example.login.Repository.AdminRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;

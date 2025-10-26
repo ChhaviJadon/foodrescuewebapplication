@@ -1,9 +1,9 @@
-package com.example.login.service;
+package com.example.login.Service;
 
 
 
-import com.example.login.model.Feedback;
-import com.example.login.repository.FeedbackRepository;
+import com.example.login.Model.Feedback;
+import com.example.login.Repository.FeedbackRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.List;

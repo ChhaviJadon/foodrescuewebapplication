@@ -1,9 +1,7 @@
-package com.example.login.service;
+package com.example.login.Service;
 
-
-
-import com.example.login.model.Admin;
-import com.example.login.repository.AdminRepository;
+import com.example.login.Model.Admin;
+import com.example.login.Repository.AdminRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.List;
