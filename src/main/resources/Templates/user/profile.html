@@ -1,89 +1,92 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Profile</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <title>My Profile | Food Rescue</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    primary: { DEFAULT: '#2563EB', dark: '#1D4ED8', light: '#DBEAFE' },
+                    success: { DEFAULT: '#10B981', dark: '#059669', light: '#D1FAE5' },
+                    warning: { DEFAULT: '#F59E0B', dark: '#D97706', light: '#FEF3C7' },
+                    danger:  { DEFAULT: '#EF4444', dark: '#DC2626', light: '#FEE2E2' },
+                    surface: '#F8FAFC',
+                },
+                fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                boxShadow: {
+                    card: '0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04)',
+                    'card-hover': '0 10px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04)',
+                },
+                borderRadius: { xl2: '1rem' },
+            }
+        }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
-  <style>
-    /* Similar CSS as above */
-    :root { --primary-color: #28a745; --shadow-light: 0 4px 15px rgba(40, 167, 69, 0.1); --card-bg: rgba(255, 255, 255, 0.95); }
-    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes slideInDownSmooth { from { opacity: 0; transform: translateY(-60px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    .animate-fade-in { animation: fadeInUp 1s ease-out forwards; }
-    .animate-slide-in-down { animation: slideInDownSmooth 0.8s ease-out forwards; }
-    body { background: linear-gradient(to bottom, #f8f9fa, #e9ecef); font-family: 'Segoe UI', sans-serif; }
-    .container { background: var(--card-bg); border-radius: 20px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-top: 20px; animation: fadeInUp 1s ease-out; }
-    .profile-card { background: var(--card-bg); padding: 20px; border-radius: 15px; box-shadow: var(--shadow-light); animation: slideInDownSmooth 0.8s ease-out forwards; }
-    .hamburger { cursor: pointer; font-size: 24px; transition: transform 0.3s ease; }
-    .hamburger:hover { transform: scale(1.1); }
-    .menu-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 999; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
-    .menu-overlay.active { opacity: 1; visibility: visible; }
-    .menu { position: fixed; top: 0; left: -300px; width: 300px; height: 100%; background-color: #fff; box-shadow: 2px 0 5px rgba(0,0,0,0.1); transition: left 0.3s ease; z-index: 1000; padding: 20px; }
-    .menu.active { left: 0; }
-    .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background-color: #fff; box-shadow: 0 -2px 5px rgba(0,0,0,0.1); display: flex; justify-content: space-around; padding: 10px 0; z-index: 100; }
-    .nav-item { text-align: center; flex: 1; cursor: pointer; transition: background-color 0.3s ease; }
-    .nav-item:hover { background-color: #f0f0f0; }
-    .nav-item i { font-size: 24px; display: block; margin-bottom: 5px; }
-    .nav-item span { font-size: 12px; }
-    @media (max-width: 600px) { .menu { width: 250px; } }
-  </style>
+  <style>body { font-family: 'Inter', sans-serif; }</style>
 </head>
-<body>
-<header style="background-color: #fff; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
-  <div class="hamburger" id="hamburger">☰</div>
-  <div style="font-size: 24px; font-weight: bold;">User App</div>
+<body class="bg-surface min-h-screen">
+
+<header class="bg-white border-b border-gray-100 sticky top-0 z-20">
+  <div class="container mx-auto px-4 md:px-8 py-4 flex justify-between items-center">
+    <h1 class="text-xl font-extrabold text-gray-900">My Profile</h1>
+    <a th:href="@{/user/homepage}" class="text-sm font-medium text-gray-500 hover:text-primary transition flex items-center gap-1.5">
+      <i class="bi bi-arrow-left"></i> Back to Home
+    </a>
+  </div>
 </header>
 
-<div class="container mt-4 animate-fade-in">
-  <h2 class="animate-slide-in-down">Your Profile</h2>
-  <div class="profile-card">
-    <h5>Name: John Doe</h5>
-    <p>Email: john@example.com</p>
-    <p>Location: New York</p>
-    <button class="btn btn-primary">Edit Profile</button>
-  </div>
-</div>
+<main class="container mx-auto px-4 md:px-8 py-10">
+  <div class="max-w-2xl mx-auto">
 
-<div class="menu-overlay" id="menuOverlay">
-  <div class="menu" id="menu">
-    <h2>Menu</h2>
-    <div class="search-bar">
-      <input type="text" class="form-control" placeholder="Search files, items, or settings...">
-      <button type="button" class="btn btn-primary mt-2" style="width: 100%;">Search</button>
+    <div class="bg-gradient-to-br from-primary to-blue-700 rounded-xl2 p-8 text-white text-center shadow-card-hover mb-6">
+      <div class="w-20 h-20 rounded-full bg-white/20 backdrop-blur flex items-center justify-center mx-auto mb-4">
+        <i class="bi bi-person-fill text-4xl"></i>
+      </div>
+      <h2 class="text-2xl font-bold" th:text="${user.name}">Jane Doe</h2>
+      <p class="text-white/80 text-sm mt-1">Standard User</p>
     </div>
-    <ul style="list-style: none; padding: 0;">
-      <li style="margin-bottom: 15px;"><a href="#" style="text-decoration: none; color: #333;">Files</a></li>
-      <li style="margin-bottom: 15px;"><a href="#" style="text-decoration: none; color: #333;">About Us</a></li>
-      <li style="margin-bottom: 15px;"><a href="#" style="text-decoration: none; color: #333;">Order</a></li>
-      <li style="margin-bottom: 15px;"><a href="#" style="text-decoration: none; color: #333;">Profile</a></li>
-      <li style="margin-bottom: 15px;"><a href="#" style="text-decoration: none; color: #333;">Settings</a></li>
-    </ul>
+
+    <div class="bg-white rounded-xl2 shadow-card border border-gray-100 p-6 space-y-3">
+      <div class="flex items-center gap-4 p-3 rounded-lg hover:bg-gray-50 transition">
+        <span class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0"><i class="bi bi-envelope"></i></span>
+        <div class="min-w-0">
+          <p class="text-xs font-medium text-gray-500">Email Address</p>
+          <p class="font-semibold text-gray-900 truncate" th:text="${user.email}">jane.doe@example.com</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 p-3 rounded-lg hover:bg-gray-50 transition">
+        <span class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0"><i class="bi bi-telephone"></i></span>
+        <div class="min-w-0">
+          <p class="text-xs font-medium text-gray-500">Phone Number</p>
+          <p class="font-semibold text-gray-900" th:text="${user.phone} ?: 'Not provided'">+91 98765 43210</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 p-3 rounded-lg hover:bg-gray-50 transition">
+        <span class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0"><i class="bi bi-geo-alt"></i></span>
+        <div class="min-w-0">
+          <p class="text-xs font-medium text-gray-500">Primary Location</p>
+          <p class="font-semibold text-gray-900" th:text="${user.address} ?: 'Not provided'">New Delhi, India</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-6 flex justify-end gap-3">
+      <a th:href="@{/user/settings}" class="bg-white border border-gray-200 text-gray-700 px-5 py-2.5 rounded-lg font-medium text-sm hover:bg-gray-50 transition flex items-center gap-2">
+        <i class="bi bi-gear"></i> Edit Settings
+      </a>
+      <a th:href="@{/logout}" class="bg-danger hover:bg-danger-dark text-white px-5 py-2.5 rounded-lg font-medium text-sm transition flex items-center gap-2">
+        <i class="bi bi-box-arrow-right"></i> Logout
+      </a>
+    </div>
   </div>
-</div>
-
-<nav class="bottom-nav">
-  <div class="nav-item"><i>🏠</i><span>Home</span></div>
-  <div class="nav-item"><i>🛒</i><span>Cart</span></div>
-  <div class="nav-item"><i>🔍</i><span>Explore</span></div>
-  <div class="nav-item"><i>📦</i><span>Order</span></div>
-</nav>
-
-<script>
-  const hamburger = document.getElementById('hamburger');
-  const menuOverlay = document.getElementById('menuOverlay');
-  const menu = document.getElementById('menu');
-  hamburger.addEventListener('click', () => {
-      menuOverlay.classList.toggle('active');
-      menu.classList.toggle('active');
-  });
-  menuOverlay.addEventListener('click', (e) => {
-      if (e.target === menuOverlay) {
-          menuOverlay.classList.remove('active');
-          menu.classList.remove('active');
-      }
-  });
-</script>
+</main>
 </body>
 </html>

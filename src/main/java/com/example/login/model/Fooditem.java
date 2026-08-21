@@ -1,24 +1,26 @@
 package com.example.login.model;
 
-// src/main/java/com/example/foodrescue/entity/Fooditem.java
-
-
-
 import jakarta.persistence.*;
-
-import jakarta.persistence.*;
+import lombok.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
 @Table(name = "food_items")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@ToString(exclude = {"postedBy"}) // Avoid lazy loading issues in logs
 public class Fooditem {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // --- Basic Info ---
     @Column(nullable = false)
     private String title;
 
@@ -27,42 +29,93 @@ public class Fooditem {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private FoodCategory category; // Assume an enum: e.g., FRUITS, VEGETABLES, etc.
+    private FoodCategory category;
 
-    private Integer quantity; // e.g., in kg or units
+    private Integer quantity;
+
+    @Column(nullable = false)
+    private String unit; // e.g., "kg", "pieces"
 
     @Column(name = "expiry_date", nullable = false)
     private LocalDate expiryDate;
 
+    // --- Location ---
     @Column(nullable = false)
-    private String location; // e.g., address or coordinates
+    private String location;
 
+    @Column(nullable = true)
+    private Double locationLat;
+
+    @Column(nullable = true)
+    private Double locationLng;
+
+    // --- Relationships (Poster) ---
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "posted_by_id", nullable = false)
-    private Admin postedBy; // Assuming admins post food items
+    private Admin postedBy; // Expects an Admin object
 
+    // --- Status ---
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private FoodStatus status; // e.g., AVAILABLE, CLAIMED, EXPIRED
+    private FoodStatus status;
 
+    // --- Media ---
     @ElementCollection
     @CollectionTable(name = "food_item_images", joinColumns = @JoinColumn(name = "food_item_id"))
     @Column(name = "image_url")
-    private List<String> images; // List of image URLs
+    private List<String> images;
 
+    // --- Claim Info ---
+    @Column(name = "claimed_by_id")
+    private Long claimedBy;
+
+    @Column(name = "claimed_at")
+    private LocalDateTime claimedAt;
+
+    // --- Approval Info ---
+    @Column(name = "approved_at")
+    private LocalDateTime approvedAt;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "approved_by_id")
+    private Admin approvedBy;
+
+    // --- Rejection Info ---
+    @Column(name = "rejected_at")
+    private LocalDateTime rejectedAt;
+
+    @Column(name = "rejection_reason", columnDefinition = "TEXT")
+    private String rejectionReason;
+
+    // 🆕 Records which admin rejected this claim
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "rejected_by_id")
+    private Admin rejectedBy;
+
+    // --- Pickup Info ---
+    @Column(name = "pickup_time")
+    private LocalDateTime pickupTime;
+
+    @Column(name = "pickup_instructions", columnDefinition = "TEXT")
+    private String pickupInstructions;
+
+    // --- Timestamps ---
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
+    @Column(columnDefinition = "TEXT")
+    private String allergens; // optional
+
+
+    // --- Lifecycle Hooks ---
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();
         updatedAt = LocalDateTime.now();
-        if (status == null) {
-            status = FoodStatus.AVAILABLE;
-        }
+        if (status == null) status = FoodStatus.AVAILABLE;
     }
 
     @PreUpdate
@@ -70,120 +123,4 @@ public class Fooditem {
         updatedAt = LocalDateTime.now();
     }
 
-    // Default constructor
-    public Fooditem() {}
-
-    // Parameterized constructor
-    public Fooditem(String title, String description, FoodCategory category, Integer quantity,
-                    LocalDate expiryDate, String location, Admin postedBy, List<String> images) {
-        this.title = title;
-        this.description = description;
-        this.category = category;
-        this.quantity = quantity;
-        this.expiryDate = expiryDate;
-        this.location = location;
-        this.postedBy = postedBy;
-        this.images = images;
-    }
-
-    // Getters and Setters
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public FoodCategory getCategory() {
-        return category;
-    }
-
-    public void setCategory(FoodCategory category) {
-        this.category = category;
-    }
-
-    public Integer getQuantity() {
-        return quantity;
-    }
-
-    public void setQuantity(Integer quantity) {
-        this.quantity = quantity;
-    }
-
-    public LocalDate getExpiryDate() {
-        return expiryDate;
-    }
-
-    public void setExpiryDate(LocalDate expiryDate) {
-        this.expiryDate = expiryDate;
-    }
-
-    public String getLocation() {
-        return location;
-    }
-
-    public void setLocation(String location) {
-        this.location = location;
-    }
-
-    public Admin getPostedBy() {
-        return postedBy;
-    }
-
-    public void setPostedBy(Admin postedBy) {
-        this.postedBy = postedBy;
-    }
-
-    public FoodStatus getStatus() {
-        return status;
-    }
-
-    public void setStatus(FoodStatus status) {
-        this.status = status;
-    }
-
-    public List<String> getImages() {
-        return images;
-    }
-
-    public void setImages(List<String> images) {
-        this.images = images;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
-
-    public void setCreatedAt(LocalDateTime createdAt) {
-        this.createdAt = createdAt;
-    }
-
-    public LocalDateTime getUpdatedAt() {
-        return updatedAt;
-    }
-
-    public void setUpdatedAt(LocalDateTime updatedAt) {
-        this.updatedAt = updatedAt;
-    }
-
-    public void setClaimedBy(Long userId) {
-    }
 }
-

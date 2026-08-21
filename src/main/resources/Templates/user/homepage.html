@@ -1,264 +1,115 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Homepage</title>
-    <style>
-        /* Reset and base styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            color: #333;
-            overflow-x: hidden;
-        }
-
-        /* Header with hamburger menu button */
-        header {
-            background-color: #fff;
-            padding: 10px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        .hamburger {
-            cursor: pointer;
-            font-size: 24px;
-            transition: transform 0.3s ease;
-        }
-        .hamburger:hover {
-            transform: scale(1.1);
-        }
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-        }
-
-        /* Main content */
-        main {
-            padding: 20px;
-            text-align: center;
-            min-height: calc(100vh - 120px); /* Adjust for header and nav */
-        }
-        h1 {
-            margin-bottom: 20px;
-            animation: fadeIn 1s ease-in;
-        }
-        p {
-            margin-bottom: 20px;
-            animation: slideUp 1s ease-out 0.5s both;
-        }
-        .user-features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
-        }
-        .feature-item {
-            background-color: #fff;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            animation: slideUp 1s ease-out 1s both;
-        }
-
-        /* Hamburger menu overlay */
-        .menu-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.5);
-            z-index: 999;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-        }
-        .menu-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-        .menu {
-            position: fixed;
-            top: 0;
-            left: -300px;
-            width: 300px;
-            height: 100%;
-            background-color: #fff;
-            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
-            transition: left 0.3s ease;
-            z-index: 1000;
-            padding: 20px;
-        }
-        .menu.active {
-            left: 0;
-        }
-        .menu h2 {
-            margin-bottom: 20px;
-        }
-        .menu ul {
-            list-style: none;
-        }
-        .menu li {
-            margin-bottom: 15px;
-        }
-        .menu a {
-            text-decoration: none;
-            color: #333;
-            font-size: 18px;
-            transition: color 0.3s ease;
-        }
-        .menu a:hover {
-            color: #007bff;
-        }
-        .search-bar {
-            margin-bottom: 20px;
-        }
-        .search-bar input {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            font-size: 16px;
-        }
-
-        /* Bottom navigation */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background-color: #fff;
-            box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
-            display: flex;
-            justify-content: space-around;
-            padding: 10px 0;
-            z-index: 100;
-        }
-        .nav-item {
-            text-align: center;
-            flex: 1;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-        }
-        .nav-item:hover {
-            background-color: #f0f0f0;
-        }
-        .nav-item i {
-            font-size: 24px;
-            display: block;
-            margin-bottom: 5px;
-        }
-        .nav-item span {
-            font-size: 12px;
-        }
-
-        /* Animations */
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        @keyframes slideUp {
-            from { transform: translateY(20px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        /* Responsive */
-        @media (max-width: 600px) {
-            .menu {
-                width: 250px;
-            }
-            .user-features {
-                grid-template-columns: 1fr;
+    <title>Dashboard | Food Rescue</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { DEFAULT: '#2563EB', dark: '#1D4ED8', light: '#DBEAFE' },
+                        success: { DEFAULT: '#10B981', dark: '#059669', light: '#D1FAE5' },
+                        warning: { DEFAULT: '#F59E0B', dark: '#D97706', light: '#FEF3C7' },
+                        danger:  { DEFAULT: '#EF4444', dark: '#DC2626', light: '#FEE2E2' },
+                        surface: '#F8FAFC',
+                    },
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                    boxShadow: {
+                        card: '0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04)',
+                        'card-hover': '0 10px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04)',
+                    },
+                    borderRadius: { xl2: '1rem' },
+                }
             }
         }
-    </style>
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; }</style>
 </head>
-<body>
-<header>
-    <div class="hamburger" id="hamburger">☰</div>
-    <div class="logo">User App</div>
+<body class="bg-surface min-h-screen pb-20 md:pb-0">
+
+<header class="bg-white/90 backdrop-blur-md border-b border-gray-100 sticky top-0 z-20">
+    <div class="container mx-auto px-4 md:px-8 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-2 text-xl font-extrabold text-gray-900">
+            <span class="w-9 h-9 rounded-lg bg-success/10 text-success flex items-center justify-center">
+                <i class="bi bi-heart-fill"></i>
+            </span>
+            Food Rescue
+        </div>
+        <div class="hidden md:flex items-center gap-6">
+            <a th:href="@{/user/explore}" class="text-sm font-medium text-gray-600 hover:text-success transition">Explore</a>
+            <a th:href="@{/user/order}" class="text-sm font-medium text-gray-600 hover:text-success transition">My Claims</a>
+            <a th:href="@{/user/profile}" class="text-sm font-medium text-gray-600 hover:text-success transition flex items-center gap-1.5">
+                <i class="bi bi-person-circle"></i> Profile
+            </a>
+            <a th:href="@{/logout}" class="text-sm font-medium text-danger hover:text-danger-dark transition">Logout</a>
+        </div>
+    </div>
 </header>
 
-<main>
-    <h1>Welcome to Your Homepage</h1>
-    <p>Explore features, browse items, and manage your orders as a user.</p>
-    <div class="user-features">
-        <div class="feature-item">
-            <h3>Featured Items</h3>
-            <p>Check out the latest products.</p>
-        </div>
-        <div class="feature-item">
-            <h3>Your Orders</h3>
-            <p>Track and manage your purchases.</p>
-        </div>
-        <div class="feature-item">
-            <h3>Profile</h3>
-            <p>Update your personal information.</p>
+<main class="container mx-auto px-4 md:px-8 py-10">
+    <div class="mb-10">
+        <p class="text-sm font-medium text-success mb-1">Dashboard</p>
+        <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900" th:text="'Welcome back, ' + ${#authentication.principal.username} + '!'">Welcome back!</h1>
+        <p class="text-gray-500 mt-2">Your actions are helping to eliminate food waste in our community.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <a th:href="@{/user/explore}" class="bg-white rounded-xl2 shadow-card hover:shadow-card-hover border border-gray-100 p-6 transition-all duration-300 group">
+            <span class="w-11 h-11 rounded-xl bg-success/10 text-success flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <i class="bi bi-search text-lg"></i>
+            </span>
+            <h3 class="text-lg font-bold text-gray-900 mb-1">Browse Food Items</h3>
+            <p class="text-gray-500 text-sm">Find nearby surplus food available for claim now.</p>
+        </a>
+
+        <a th:href="@{/user/order}" class="bg-white rounded-xl2 shadow-card hover:shadow-card-hover border border-gray-100 p-6 transition-all duration-300 group">
+            <span class="w-11 h-11 rounded-xl bg-warning/10 text-warning flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <i class="bi bi-box-seam text-lg"></i>
+            </span>
+            <h3 class="text-lg font-bold text-gray-900 mb-1">My Claims</h3>
+            <p class="text-gray-500 text-sm">View your past and current food collection orders.</p>
+        </a>
+
+        <a th:href="@{/user/profile}" class="bg-white rounded-xl2 shadow-card hover:shadow-card-hover border border-gray-100 p-6 transition-all duration-300 group">
+            <span class="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <i class="bi bi-person-circle text-lg"></i>
+            </span>
+            <h3 class="text-lg font-bold text-gray-900 mb-1">Your Profile</h3>
+            <p class="text-gray-500 text-sm">Update your personal information and preferences.</p>
+        </a>
+
+        <div sec:authorize="hasRole('ADMIN')" class="col-span-full md:col-span-1">
+            <a th:href="@{/admin/dashboard}" class="bg-white rounded-xl2 shadow-card hover:shadow-card-hover border border-gray-100 p-6 transition-all duration-300 group block h-full">
+                <span class="w-11 h-11 rounded-xl bg-danger/10 text-danger flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                    <i class="bi bi-speedometer2 text-lg"></i>
+                </span>
+                <h3 class="text-lg font-bold text-gray-900 mb-1">Admin Dashboard</h3>
+                <p class="text-gray-500 text-sm">Quick access to admin management tools.</p>
+            </a>
         </div>
     </div>
 </main>
 
-<div class="menu-overlay" id="menuOverlay">
-    <div class="menu" id="menu">
-        <h2>Menu</h2>
-        <div class="search-bar">
-            <input type="text" placeholder="Search...">
-        </div>
-        <ul>
-            <li><a href="#">Files</a></li>
-            <li><a href="#">About Us</a></li>
-            <li><a href="#">Order</a></li>
-            <li><a href="#">Profile</a></li>
-            <li><a href="#">Settings</a></li>
-        </ul>
-    </div>
-</div>
-
-<nav class="bottom-nav">
-    <div class="nav-item">
-        <i>🏠</i>
-        <span>Home</span>
-    </div>
-    <div class="nav-item">
-        <i>🛒</i>
-        <span>Cart</span>
-    </div>
-    <div class="nav-item">
-        <i>🔍</i>
-        <span>Explore</span>
-    </div>
-    <div class="nav-item">
-        <i>📦</i>
-        <span>Order</span>
-    </div>
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white border-t border-gray-100 shadow-[0_-4px_12px_rgba(0,0,0,0.05)] flex justify-around py-2.5 z-20">
+    <a th:href="@{/user/homepage}" class="flex flex-col items-center gap-0.5 text-success">
+        <i class="bi bi-house-door-fill text-lg"></i><span class="text-[11px] font-medium">Home</span>
+    </a>
+    <a th:href="@{/user/explore}" class="flex flex-col items-center gap-0.5 text-gray-400">
+        <i class="bi bi-search text-lg"></i><span class="text-[11px] font-medium">Explore</span>
+    </a>
+    <a th:href="@{/user/order}" class="flex flex-col items-center gap-0.5 text-gray-400">
+        <i class="bi bi-box-seam text-lg"></i><span class="text-[11px] font-medium">Claims</span>
+    </a>
+    <a th:href="@{/user/profile}" class="flex flex-col items-center gap-0.5 text-gray-400">
+        <i class="bi bi-person-circle text-lg"></i><span class="text-[11px] font-medium">Profile</span>
+    </a>
 </nav>
 
-<script>
-    // Hamburger menu toggle
-    const hamburger = document.getElementById('hamburger');
-    const menuOverlay = document.getElementById('menuOverlay');
-    const menu = document.getElementById('menu');
-
-    hamburger.addEventListener('click', () => {
-        menuOverlay.classList.toggle('active');
-        menu.classList.toggle('active');
-    });
-
-    menuOverlay.addEventListener('click', (e) => {
-        if (e.target === menuOverlay) {
-            menuOverlay.classList.remove('active');
-            menu.classList.remove('active');
-        }
-    });
-</script>
 </body>
 </html>
-

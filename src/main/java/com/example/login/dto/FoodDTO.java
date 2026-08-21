@@ -6,9 +6,11 @@ import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.math.BigDecimal;
-import java.time.LocalDate; // Changed from LocalDateTime
+import java.time.LocalDate;
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -24,25 +26,39 @@ public class FoodDTO {
     private String description;
 
     @NotBlank(message = "Category is required")
-    private String category; // e.g., "FRUITS", "VEGETABLES"
+    private String category;
 
     @NotNull(message = "Quantity is required")
     @Min(value = 0, message = "Quantity must be positive")
-    private BigDecimal quantity; // e.g., 5.0 kg or units
+    private BigDecimal quantity;
 
     @NotNull(message = "Unit is required")
-    private String unit; // e.g., "kg", "pieces", "liters"
+    private String unit;
 
     @NotNull(message = "Expiry date is required")
-    private LocalDate expiryDate; // When the food expires
+    private LocalDate expiryDate;
 
     @NotBlank(message = "Location is required")
     private String location;
 
-    private Long postedBy; // Reference to User ID who posted it
+    private Long postedBy;
 
     private String status = "AVAILABLE";
 
-    private String imageUrl;
+    private List<String> images;
+
     private String allergens;
+
+    private String imageUrl;
+
+    // 🆕 Receives the uploaded file from <input type="file" name="image">.
+    // Field name MUST be "image" to match the form's `name="image"` attribute,
+    // since the form doesn't use th:field for the file input.
+    private MultipartFile image;
+
+    public void setImageUrl(String imageUrl) {
+        if (imageUrl != null && !imageUrl.isBlank()) {
+            this.images = List.of(imageUrl);
+        }
+    }
 }

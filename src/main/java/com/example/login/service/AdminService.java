@@ -1,11 +1,12 @@
 package com.example.login.service;
 
-
-
+import com.example.login.dto.AdminDTO;
 import com.example.login.model.Admin;
 import com.example.login.repository.AdminRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
 import java.util.Optional;
 
@@ -42,16 +43,17 @@ public class AdminService {
         return adminRepository.findAll(); // Placeholder; use custom query for history
     }
 
-    // Update admin settings
-    public Admin updateSettings(Long adminId, Admin updatedAdmin) {
-        Optional<Admin> existingAdmin = adminRepository.findById(adminId);
-        if (existingAdmin.isPresent()) {
-            Admin admin = existingAdmin.get();
-            admin.setName(updatedAdmin.getName());
-            admin.setEmail(updatedAdmin.getEmail());
-            return adminRepository.save(admin);
-        }
-        throw new RuntimeException("Admin not found with ID: " + adminId);
+    // --- Update admin profile (DTO-driven, safe partial update) ---
+    @Transactional
+    public Admin updateProfile(Long adminId, AdminDTO updatedAdminDTO) {
+        return adminRepository.findById(adminId)
+                .map(admin -> {
+                    if (updatedAdminDTO.getName() != null) admin.setName(updatedAdminDTO.getName());
+                    if (updatedAdminDTO.getEmail() != null) admin.setEmail(updatedAdminDTO.getEmail());
+                    if (updatedAdminDTO.getPhone() != null) admin.setPhone(updatedAdminDTO.getPhone());
+                    if (updatedAdminDTO.getAddress() != null) admin.setAddress(updatedAdminDTO.getAddress());
+                    return adminRepository.save(admin);
+                })
+                .orElseThrow(() -> new RuntimeException("Admin not found with ID: " + adminId));
     }
 }
-

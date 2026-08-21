@@ -1,96 +1,137 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-<head th:replace="~{fragments/header.html :: head (title='Admin - Add Food')}">
-  <!-- Additional admin-specific CSS -->
-  <link th:href="@{/css/admin.css}" rel="stylesheet">
-  <!-- Bootstrap Icons for button icons -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post New Food | Food Rescue Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    primary: { DEFAULT: '#2563EB', dark: '#1D4ED8', light: '#DBEAFE' },
+                    success: { DEFAULT: '#10B981', dark: '#059669', light: '#D1FAE5' },
+                    warning: { DEFAULT: '#F59E0B', dark: '#D97706', light: '#FEF3C7' },
+                    danger:  { DEFAULT: '#EF4444', dark: '#DC2626', light: '#FEE2E2' },
+                    surface: '#F8FAFC',
+                },
+                fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                boxShadow: {
+                    card: '0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04)',
+                    'card-hover': '0 10px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04)',
+                },
+                borderRadius: { xl2: '1rem' },
+            }
+        }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <style>body { font-family: 'Inter', sans-serif; }</style>
 </head>
-<body>
-<div th:insert="~{fragments/navbar.html :: navbar(role='ADMIN')}"></div>
+<body class="bg-surface text-gray-800">
 
-<div class="container mt-4 animate-fade-in" sec:authorize="hasRole('ADMIN')">
-  <!-- Success/Error Alerts -->
-  <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
-    <i class="bi bi-check-circle me-2"></i>Food item added successfully!
-    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+<header class="bg-white border-b border-gray-100 sticky top-0 z-20">
+  <div class="container mx-auto px-4 md:px-8 py-4 flex justify-between items-center">
+    <h1 class="text-xl font-extrabold text-gray-900">Post Donation</h1>
+    <a th:href="@{/admin/dashboard}" class="text-sm font-medium text-gray-500 hover:text-warning transition flex items-center gap-1.5">
+      <i class="bi bi-arrow-left"></i> Back to Dashboard
+    </a>
   </div>
-  <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert" th:text="${error}">
-    <i class="bi bi-exclamation-triangle me-2"></i>Error occurred.
-    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-  </div>
+</header>
 
-  <div class="row justify-content-center">
-    <div class="col-md-8">
-      <div class="card shadow-lg animate-slide-in-down">
-        <div class="card-header bg-primary text-white text-center">
-          <h2 class="mb-0"><i class="bi bi-plus-circle me-2"></i>Add New Food Item</h2>
-        </div>
-        <div class="card-body p-4">
-          <form th:action="@{/admin/addfood}" th:object="${foodDTO}" method="post" enctype="multipart/form-data" id="addFoodForm">
-            <!-- Title Field -->
-            <div class="mb-4 form-field animate-slide-in-left" style="animation-delay: 0.1s;">
-              <label for="title" class="form-label fw-bold">Title <span class="text-danger">*</span></label>
-              <input type="text" class="form-control form-control-lg" id="title" th:field="*{title}" placeholder="e.g., Fresh Apples" required>
-              <div th:if="${#fields.hasErrors('title')}" class="text-danger mt-1" th:errors="*{title}"></div>
-            </div>
+<main class="py-10 px-4 md:px-8">
+  <div class="container mx-auto max-w-3xl">
+    <div class="bg-white rounded-xl2 shadow-card border border-gray-100 p-8">
 
-            <!-- Description Field -->
-            <div class="mb-4 form-field animate-slide-in-left" style="animation-delay: 0.2s;">
-              <label for="description" class="form-label fw-bold">Description <span class="text-danger">*</span></label>
-              <textarea class="form-control" id="description" rows="4" th:field="*{description}" placeholder="e.g., Surplus from today's harvest, perfect condition" required></textarea>
-              <div th:if="${#fields.hasErrors('description')}" class="text-danger mt-1" th:errors="*{description}"></div>
-            </div>
-
-            <!-- Location Field -->
-            <div class="mb-4 form-field animate-slide-in-left" style="animation-delay: 0.3s;">
-              <label for="location" class="form-label fw-bold">Location <span class="text-danger">*</span></label>
-              <input type="text" class="form-control form-control-lg" id="location" th:field="*{location}" placeholder="e.g., Downtown Market, NYC" required>
-              <div th:if="${#fields.hasErrors('location')}" class="text-danger mt-1" th:errors="*{location}"></div>
-            </div>
-
-            <!-- Quantity Field -->
-            <div class="mb-4 form-field animate-slide-in-left" style="animation-delay: 0.4s;">
-              <label for="quantity" class="form-label fw-bold">Quantity <span class="text-danger">*</span></label>
-              <input type="text" class="form-control form-control-lg" id="quantity" th:field="*{quantity}" placeholder="e.g., 5 kg or 10 loaves" required>
-              <div th:if="${#fields.hasErrors('quantity')}" class="text-danger mt-1" th:errors="*{quantity}"></div>
-            </div>
-
-            <!-- Expiry Date Field -->
-            <div class="mb-4 form-field animate-slide-in-left" style="animation-delay: 0.5s;">
-              <label for="expiryDate" class="form-label fw-bold">Expiry Date <span class="text-danger">*</span></label>
-              <input type="date" class="form-control form-control-lg" id="expiryDate" th:field="*{expiryDate}" required>
-              <div th:if="${#fields.hasErrors('expiryDate')}" class="text-danger mt-1" th:errors="*{expiryDate}"></div>
-            </div>
-
-            <!-- Image Upload Field -->
-            <div class="mb-4 form-field animate-slide-in-left" style="animation-delay: 0.6s;">
-              <label for="image" class="form-label fw-bold">Image (Optional)</label>
-              <div class="input-group">
-                <input type="file" class="form-control form-control-lg" id="image" th:field="*{image}" accept="image/*">
-                <span class="input-group-text"><i class="bi bi-image"></i></span>
-              </div>
-              <small class="form-text text-muted">Upload a photo of the food item (JPG, PNG up to 5MB).</small>
-              <div th:if="${#fields.hasErrors('image')}" class="text-danger mt-1" th:errors="*{image}"></div>
-            </div>
-
-            <!-- Buttons -->
-            <div class="d-grid gap-2 d-md-flex justify-content-md-end form-field animate-slide-in-left" style="animation-delay: 0.7s;">
-              <button type="submit" class="btn btn-success btn-lg me-md-2 hover-scale">
-                <i class="bi bi-check-lg me-2"></i>Add Food
-              </button>
-              <a th:href="@{/admin/homepage}" class="btn btn-secondary btn-lg hover-scale">Cancel</a>
-            </div>
-          </form>
-        </div>
+      <div class="mb-8">
+        <span class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-warning/10 text-warning mb-3">
+          <i class="bi bi-plus-circle-fill text-xl"></i>
+        </span>
+        <h2 class="text-2xl font-bold text-gray-900">List new food surplus</h2>
+        <p class="text-gray-500 text-sm mt-1">Fill in the details below to post a donation for review.</p>
       </div>
+
+      <div th:if="${success}" class="p-3 bg-success-light text-success rounded-lg mb-4 text-sm flex items-center gap-2">
+        <i class="bi bi-check-circle"></i><span th:text="${success}"></span>
+      </div>
+      <div th:if="${error}" class="p-3 bg-danger-light text-danger rounded-lg mb-4 text-sm flex items-center gap-2">
+        <i class="bi bi-exclamation-circle"></i><span th:text="${error}"></span>
+      </div>
+
+      <form th:action="@{/admin/addfood}" th:object="${foodDTO}" method="post" enctype="multipart/form-data" class="space-y-5">
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1.5">Item title</label>
+          <input type="text" th:field="*{title}" placeholder="e.g., 5KG Fresh Bread" required
+                 class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-warning/40 focus:border-warning transition">
+          <div th:if="${#fields.hasErrors('title')}" class="text-danger text-xs mt-1" th:errors="*{title}">Title Error</div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1.5">Description</label>
+          <textarea th:field="*{description}" placeholder="Surplus from tonight's buffet, pickup by 8 PM" rows="3" required
+                    class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-warning/40 focus:border-warning transition"></textarea>
+          <div th:if="${#fields.hasErrors('description')}" class="text-danger text-xs mt-1" th:errors="*{description}">Description Error</div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1.5">Pickup location</label>
+            <input type="text" th:field="*{location}" required
+                   class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-warning/40 focus:border-warning transition">
+            <div th:if="${#fields.hasErrors('location')}" class="text-danger text-xs mt-1" th:errors="*{location}">Location Error</div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1.5">Category</label>
+            <select th:field="*{category}" required class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-warning/40 focus:border-warning transition">
+              <option value="">Select category</option>
+              <option value="FRUITS">Fruits &amp; Vegetables</option>
+              <option value="BAKERY">Bakery</option>
+              <option value="MEAT">Meat / Protein</option>
+              <option value="DAIRY">Dairy</option>
+              <option value="OTHER">Other</option>
+            </select>
+            <div th:if="${#fields.hasErrors('category')}" class="text-danger text-xs mt-1" th:errors="*{category}">Category Error</div>
+          </div>
+          <div>
+            <label for="expiryDate" class="block text-sm font-medium text-gray-700 mb-1.5">Expiry date</label>
+            <input type="date" th:field="*{expiryDate}" required id="expiryDate"
+                   class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-warning/40 focus:border-warning transition">
+            <div th:if="${#fields.hasErrors('expiryDate')}" class="text-danger text-xs mt-1" th:errors="*{expiryDate}">Expiry Date Error</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1.5">Quantity</label>
+            <input type="number" th:field="*{quantity}" required
+                   class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-warning/40 focus:border-warning transition">
+            <div th:if="${#fields.hasErrors('quantity')}" class="text-danger text-xs mt-1" th:errors="*{quantity}">Quantity Error</div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1.5">Unit</label>
+            <input type="text" th:field="*{unit}" placeholder="kg, dozen, pieces" required
+                   class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-warning/40 focus:border-warning transition">
+            <div th:if="${#fields.hasErrors('unit')}" class="text-danger text-xs mt-1" th:errors="*{unit}">Unit Error</div>
+          </div>
+        </div>
+
+        <div>
+          <label for="image" class="block text-sm font-medium text-gray-700 mb-1.5">Food image (optional)</label>
+          <input type="file" name="image" id="image" accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                 class="w-full border border-gray-200 rounded-lg p-2 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-warning/10 file:text-warning hover:file:bg-warning/20 transition">
+          <p class="text-xs text-gray-400 mt-1">JPG, JPEG, or PNG. Max size 5 MB.</p>
+        </div>
+
+        <button type="submit" class="w-full bg-warning hover:bg-warning-dark text-white font-semibold py-3 rounded-lg shadow-sm transition">
+          Submit Donation for Review
+        </button>
+      </form>
     </div>
   </div>
-</div>
+</main>
 
-<div th:replace="~{fragments/footer.html}"></div>
-
-<!-- Optional JS for form validation/enhancements (link to your validation.js) -->
-<script th:src="@{/js/validation.js}"></script>
 </body>
 </html>

@@ -1,224 +1,167 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Admin Dashboard</title>
-    <link rel="stylesheet" href="/css/styles.css">
-    <style>
-        /* General Styles */
-        body {
-            font-family: 'Arial', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            margin: 0;
-            padding: 0;
-            color: #333;
-            min-height: 100vh;
-        }
-
-        header {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 1rem 2rem;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            animation: slideDown 0.8s ease-out;
-        }
-
-        h1 {
-            margin: 0;
-            color: #4a5568;
-            font-size: 2rem;
-        }
-
-        nav {
-            display: flex;
-            gap: 1rem;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #667eea;
-            font-weight: bold;
-            padding: 0.5rem 1rem;
-            border-radius: 5px;
-            transition: background-color 0.3s ease, transform 0.2s ease;
-        }
-
-        nav a:hover {
-            background-color: #667eea;
-            color: white;
-            transform: translateY(-2px);
-        }
-
-        main {
-            max-width: 1200px;
-            margin: 2rem auto;
-            padding: 2rem;
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-            animation: fadeInUp 1s ease-out 0.5s both;
-        }
-
-        h2 {
-            color: #4a5568;
-            text-align: center;
-            margin-bottom: 1rem;
-            animation: pulse 2s infinite;
-        }
-
-        p {
-            text-align: center;
-            color: #666;
-            margin-bottom: 2rem;
-            font-size: 1.1rem;
-        }
-
-        /* Table Styles */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 1rem;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-            overflow: hidden;
-            border-radius: 8px;
-            animation: slideInLeft 0.8s ease-out;
-        }
-
-        th, td {
-            padding: 1rem;
-            text-align: left;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        th {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        tr {
-            transition: all 0.3s ease;
-        }
-
-        tr:hover {
-            background-color: #f7fafc;
-            transform: scale(1.02);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        tr:nth-child(even) {
-            background-color: #f8f9ff;
-        }
-
-        /* Animations */
-        @keyframes slideDown {
-            from {
-                transform: translateY(-100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Food Rescue</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { DEFAULT: '#2563EB', dark: '#1D4ED8', light: '#DBEAFE' },
+                        success: { DEFAULT: '#10B981', dark: '#059669', light: '#D1FAE5' },
+                        warning: { DEFAULT: '#F59E0B', dark: '#D97706', light: '#FEF3C7' },
+                        danger:  { DEFAULT: '#EF4444', dark: '#DC2626', light: '#FEE2E2' },
+                        surface: '#F8FAFC',
+                    },
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                    boxShadow: {
+                        card: '0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04)',
+                        'card-hover': '0 10px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04)',
+                    },
+                    borderRadius: { xl2: '1rem' },
+                }
             }
         }
-
-        @keyframes fadeInUp {
-            from {
-                transform: translateY(30px);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-
-        @keyframes slideInLeft {
-            from {
-                transform: translateX(-100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
-
-        @keyframes pulse {
-            0%, 100% {
-                transform: scale(1);
-            }
-            50% {
-                transform: scale(1.05);
-            }
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            header {
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            main {
-                margin: 1rem;
-                padding: 1rem;
-            }
-
-            table {
-                font-size: 0.9rem;
-            }
-
-            th, td {
-                padding: 0.5rem;
-            }
-        }
-    </style>
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; }</style>
 </head>
-<body>
-<header>
-    <h1>Welcome, Hotel/Admin!</h1>
-    <nav>
-        <a href="/">Home</a>
-        <a href="/login-hotel">Logout</a>
-    </nav>
-</header>
+<body class="bg-surface min-h-screen" x-data="{ mobileNav: false }">
 
-<main>
-    <h2>Hotel Dashboard</h2>
-    <p>Here you can manage food donations, view requests, and update hotel info.</p>
+<div class="flex min-h-screen">
 
-    <!-- Example table for food donations -->
-    <table border="1" cellpadding="10">
-        <thead>
-        <tr>
-            <th>Donation ID</th>
-            <th>Food Item</th>
-            <th>Quantity</th>
-            <th>Status</th>
-        </tr>
-        </thead>
-        <tbody>
-        <!-- Example static data -->
-        <tr>
-            <td>1</td>
-            <td>Sandwiches</td>
-            <td>50</td>
-            <td>Pending</td>
-        </tr>
-        <tr>
-            <td>2</td>
-            <td>Fruits</td>
-            <td>30</td>
-            <td>Accepted</td>
-        </tr>
-        </tbody>
-    </table>
-</main>
+    <!-- ===== Sidebar (desktop) ===== -->
+    <aside class="hidden lg:flex lg:flex-col w-64 bg-white border-r border-gray-100 shrink-0">
+        <div class="h-16 flex items-center gap-2 px-6 border-b border-gray-100">
+            <span class="w-8 h-8 rounded-lg bg-warning/10 text-warning flex items-center justify-center">
+                <i class="bi bi-shop"></i>
+            </span>
+            <span class="font-extrabold text-gray-900">Admin Panel</span>
+        </div>
+        <nav class="flex-1 px-3 py-6 space-y-1">
+            <a th:href="@{/admin/dashboard}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-warning/10 text-warning font-semibold text-sm">
+                <i class="bi bi-grid-1x2-fill"></i> Dashboard
+            </a>
+            <a th:href="@{/admin/explore}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:bg-gray-50 font-medium text-sm transition">
+                <i class="bi bi-list-check"></i> Food Listings
+            </a>
+            <a th:href="@{/admin/addfood}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:bg-gray-50 font-medium text-sm transition">
+                <i class="bi bi-plus-circle"></i> Post Donation
+            </a>
+            <a th:href="@{/admin/history}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:bg-gray-50 font-medium text-sm transition">
+                <i class="bi bi-clock-history"></i> History
+            </a>
+            <a th:href="@{/admin/notifications}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:bg-gray-50 font-medium text-sm transition">
+                <i class="bi bi-bell"></i> Notifications
+            </a>
+            <a th:href="@{/admin/users}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:bg-gray-50 font-medium text-sm transition">
+                <i class="bi bi-people"></i> Manage Users
+            </a>
+            <a th:href="@{/admin/reports}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:bg-gray-50 font-medium text-sm transition">
+                <i class="bi bi-bar-chart"></i> Reports
+            </a>
+            <a th:href="@{/admin/profile}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:bg-gray-50 font-medium text-sm transition">
+                <i class="bi bi-person-circle"></i> My Profile
+            </a>
+            <a th:href="@{/admin/settings}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:bg-gray-50 font-medium text-sm transition">
+                <i class="bi bi-gear"></i> Settings
+            </a>
+        </nav>
+        <div class="p-3 border-t border-gray-100">
+            <a th:href="@{/logout}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-danger hover:bg-danger-light font-medium text-sm transition">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <div class="flex-1 min-w-0">
+
+        <!-- ===== Top bar (mobile) ===== -->
+        <header class="lg:hidden bg-white border-b border-gray-100 sticky top-0 z-20 flex items-center justify-between px-4 h-16">
+            <div class="flex items-center gap-2 font-extrabold text-gray-900">
+                <span class="w-8 h-8 rounded-lg bg-warning/10 text-warning flex items-center justify-center"><i class="bi bi-shop"></i></span>
+                Admin Panel
+            </div>
+            <button onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="text-2xl text-gray-600">
+                <i class="bi bi-list"></i>
+            </button>
+        </header>
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-gray-100 px-4 py-3 space-y-1">
+            <a th:href="@{/admin/dashboard}" class="block px-3 py-2 rounded-lg bg-warning/10 text-warning font-semibold text-sm">Dashboard</a>
+            <a th:href="@{/admin/explore}" class="block px-3 py-2 rounded-lg text-gray-600 text-sm">Food Listings</a>
+            <a th:href="@{/admin/addfood}" class="block px-3 py-2 rounded-lg text-gray-600 text-sm">Post Donation</a>
+            <a th:href="@{/admin/history}" class="block px-3 py-2 rounded-lg text-gray-600 text-sm">History</a>
+            <a th:href="@{/admin/notifications}" class="block px-3 py-2 rounded-lg text-gray-600 text-sm">Notifications</a>
+            <a th:href="@{/admin/users}" class="block px-3 py-2 rounded-lg text-gray-600 text-sm">Manage Users</a>
+            <a th:href="@{/admin/reports}" class="block px-3 py-2 rounded-lg text-gray-600 text-sm">Reports</a>
+            <a th:href="@{/admin/profile}" class="block px-3 py-2 rounded-lg text-gray-600 text-sm">My Profile</a>
+            <a th:href="@{/admin/settings}" class="block px-3 py-2 rounded-lg text-gray-600 text-sm">Settings</a>
+            <a th:href="@{/logout}" class="block px-3 py-2 rounded-lg text-danger text-sm font-medium">Logout</a>
+        </div>
+
+        <main class="p-6 md:p-10">
+            <div class="bg-gradient-to-br from-warning to-orange-600 rounded-xl2 p-8 md:p-10 text-white mb-8 shadow-card-hover">
+                <h1 class="text-2xl md:text-3xl font-extrabold mb-1">Welcome, <span sec:authentication="name">Admin</span> 👋</h1>
+                <p class="text-white/90">Manage all platform resources efficiently from one place.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+                <a th:href="@{/admin/explore}" class="bg-white rounded-xl2 shadow-card hover:shadow-card-hover border border-gray-100 p-6 transition-all duration-300 group">
+                    <span class="w-11 h-11 rounded-xl bg-success/10 text-success flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="bi bi-list-check text-lg"></i>
+                    </span>
+                    <h3 class="text-lg font-bold text-gray-900 mb-1">Food Listings</h3>
+                    <p class="text-gray-500 text-sm">Review and manage all active food donations.</p>
+                </a>
+
+                <a th:href="@{/admin/addfood}" class="bg-white rounded-xl2 shadow-card hover:shadow-card-hover border border-gray-100 p-6 transition-all duration-300 group">
+                    <span class="w-11 h-11 rounded-xl bg-warning/10 text-warning flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="bi bi-plus-circle-fill text-lg"></i>
+                    </span>
+                    <h3 class="text-lg font-bold text-gray-900 mb-1">Post New Donation</h3>
+                    <p class="text-gray-500 text-sm">Post a new food surplus as a Donor/Admin.</p>
+                </a>
+
+                <a th:href="@{/admin/history}" class="bg-white rounded-xl2 shadow-card hover:shadow-card-hover border border-gray-100 p-6 transition-all duration-300 group">
+                    <span class="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="bi bi-clock-history text-lg"></i>
+                    </span>
+                    <h3 class="text-lg font-bold text-gray-900 mb-1">Rescue History</h3>
+                    <p class="text-gray-500 text-sm">View completed orders and audit logs.</p>
+                </a>
+
+                <a th:href="@{/admin/notifications}" class="bg-white rounded-xl2 shadow-card hover:shadow-card-hover border border-gray-100 p-6 transition-all duration-300 group">
+                    <span class="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="bi bi-bell-fill text-lg"></i>
+                    </span>
+                    <h3 class="text-lg font-bold text-gray-900 mb-1">Notifications</h3>
+                    <p class="text-gray-500 text-sm">System alerts and claim reviews.</p>
+                </a>
+
+                <a th:href="@{/admin/profile}" class="bg-white rounded-xl2 shadow-card hover:shadow-card-hover border border-gray-100 p-6 transition-all duration-300 group">
+                    <span class="w-11 h-11 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="bi bi-person-circle text-lg"></i>
+                    </span>
+                    <h3 class="text-lg font-bold text-gray-900 mb-1">My Profile</h3>
+                    <p class="text-gray-500 text-sm">View your account and organization details.</p>
+                </a>
+
+                <a th:href="@{/admin/settings}" class="bg-white rounded-xl2 shadow-card hover:shadow-card-hover border border-gray-100 p-6 transition-all duration-300 group">
+                    <span class="w-11 h-11 rounded-xl bg-gray-200 text-gray-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="bi bi-gear-fill text-lg"></i>
+                    </span>
+                    <h3 class="text-lg font-bold text-gray-900 mb-1">Settings</h3>
+                    <p class="text-gray-500 text-sm">Manage profile and security settings.</p>
+                </a>
+            </div>
+        </main>
+    </div>
+</div>
+
 </body>
 </html>
-

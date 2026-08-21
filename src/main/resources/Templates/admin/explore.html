@@ -1,83 +1,226 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Explore - Admin</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Food Listing Review | Food Rescue Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { DEFAULT: '#2563EB', dark: '#1D4ED8', light: '#DBEAFE' },
+                        success: { DEFAULT: '#10B981', dark: '#059669', light: '#D1FAE5' },
+                        warning: { DEFAULT: '#F59E0B', dark: '#D97706', light: '#FEF3C7' },
+                        danger:  { DEFAULT: '#EF4444', dark: '#DC2626', light: '#FEE2E2' },
+                        surface: '#F8FAFC',
+                    },
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                    boxShadow: {
+                        card: '0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04)',
+                        'card-hover': '0 10px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04)',
+                    },
+                    borderRadius: { xl2: '1rem' },
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
-    <style>
-        /* Similar CSS as above */
-        :root { --primary-color: #28a745; --shadow-light: 0 4px 15px rgba(40, 167, 69, 0.1); --card-bg: rgba(255, 255, 255, 0.95); }
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes slideInDownSmooth { from { opacity: 0; transform: translateY(-60px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
-        .animate-fade-in { animation: fadeInUp 1s ease-out forwards; }
-        .animate-slide-in-down { animation: slideInDownSmooth 0.8s ease-out forwards; }
-        body { background: linear-gradient(to bottom, #f8f9fa, #e9ecef); font-family: 'Segoe UI', sans-serif; }
-        .container { background: var(--card-bg); border-radius: 20px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-top: 20px; animation: fadeInUp 1s ease-out; }
-        .hamburger { cursor: pointer; font-size: 24px; transition: transform 0.3s ease; }
-        .hamburger:hover { transform: scale(1.1); }
-        .menu-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 999; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
-        .menu-overlay.active { opacity: 1; visibility: visible; }
-        .menu { position: fixed; top: 0; left: -300px; width: 300px; height: 100%; background-color: #fff; box-shadow: 2px 0 5px rgba(0,0,0,0.1); transition: left 0.3s ease; z-index: 1000; padding: 20px; }
-        .menu.active { left: 0; }
-        .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background-color: #fff; box-shadow: 0 -2px 5px rgba(0,0,0,0.1); display: flex; justify-content: space-around; padding: 10px 0; z-index: 100; }
-        .nav-item { text-align: center; flex: 1; cursor: pointer; transition: background-color 0.3s ease; }
-        .nav-item:hover { background-color: #f0f0f0; }
-        .nav-item i { font-size: 24px; display: block; margin-bottom: 5px; }
-        .nav-item span { font-size: 12px; }
-        @media (max-width: 600px) { .menu { width: 250px; } }
-    </style>
+    <style>body { font-family: 'Inter', sans-serif; }</style>
 </head>
-<body>
-<header style="background-color: #fff; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
-    <div class="hamburger" id="hamburger">☰</div>
-    <div style="font-size: 24px; font-weight: bold;">Admin Panel</div>
+<body class="bg-surface text-gray-800">
+
+<header class="bg-white border-b border-gray-100 sticky top-0 z-20">
+    <div class="container mx-auto px-4 md:px-8 py-4 flex justify-between items-center">
+        <h1 class="text-xl font-extrabold text-gray-900">Food Listing Review</h1>
+        <a th:href="@{/admin/dashboard}" class="text-sm font-medium text-gray-500 hover:text-warning transition flex items-center gap-1.5">
+            <i class="bi bi-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
 </header>
 
-<div class="container mt-4 animate-fade-in">
-    <h2 class="animate-slide-in-down">Explore - Admin View</h2>
-    <p class="animate-slide-in-down">Admin tools to explore food data and analytics.</p>
-    <div class="card animate-slide-in-down">
-        <div class="card-body">
-            <h5>Food Items Overview</h5>
-            <p>View and manage available food rescues.</p>
+<main class="container mx-auto px-4 md:px-8 py-8">
+
+    <div th:if="${success}" class="bg-success-light text-success p-3 rounded-lg mb-4 text-sm flex items-center gap-2">
+        <i class="bi bi-check-circle"></i><span th:text="${success}"></span>
+    </div>
+    <div th:if="${error}" class="bg-danger-light text-danger p-3 rounded-lg mb-4 text-sm flex items-center gap-2">
+        <i class="bi bi-exclamation-circle"></i><span th:text="${error}"></span>
+    </div>
+
+    <form th:action="@{/admin/explore/search}" method="get" class="bg-white rounded-xl2 shadow-card border border-gray-100 p-4 mb-6">
+        <div class="flex gap-3">
+            <div class="relative flex-grow">
+                <i class="bi bi-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                <input type="text" name="query" th:value="${query}" placeholder="Search by food name, category, donor, or ID..."
+                       class="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-warning/40 focus:border-warning transition">
+            </div>
+            <button type="submit" class="bg-warning hover:bg-warning-dark text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition">Search</button>
+        </div>
+    </form>
+
+    <div class="bg-white rounded-xl2 shadow-card border border-gray-100 overflow-hidden">
+        <div class="overflow-x-auto">
+            <table th:if="${foods != null and !foods.isEmpty()}" class="min-w-full divide-y divide-gray-100">
+                <thead class="bg-gray-50">
+                <tr>
+                    <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Image</th>
+                    <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Item</th>
+                    <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Category</th>
+                    <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Quantity</th>
+                    <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Claimed By</th>
+                    <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Claim Date</th>
+                    <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
+                    <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Approval Date</th>
+                    <th class="px-5 py-3 text-left text-xs font-semibold text-danger uppercase tracking-wider">Expiry</th>
+                    <th class="px-5 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider">Actions</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                <tr th:each="food : ${foods}" class="hover:bg-gray-50/60 transition">
+
+                    <td class="px-5 py-3 whitespace-nowrap">
+                        <a th:href="@{/images/{id}(id=${food.id})}" target="_blank">
+                            <img th:src="@{/images/{id}(id=${food.id})}" alt="Food Image"
+                                 class="w-14 h-14 object-cover rounded-lg border border-gray-200"
+                                 onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%23e5e7eb%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%239ca3af%27 font-family=%27sans-serif%27 font-size=%2710%27%3ENo Image%3C/text%3E%3C/svg%3E';">
+                        </a>
+                    </td>
+
+                    <td th:text="${food.title}" class="px-5 py-3 whitespace-nowrap text-sm font-semibold text-gray-900">Example Item</td>
+                    <td class="px-5 py-3 whitespace-nowrap text-sm text-gray-500" th:text="${food.category}">BAKERY</td>
+                    <td class="px-5 py-3 whitespace-nowrap text-sm text-gray-500">
+                        <span th:text="${food.quantity}">20</span> <span th:text="${food.unit}">Dozen</span>
+                    </td>
+                    <td class="px-5 py-3 whitespace-nowrap text-sm text-gray-500">
+                        <span th:text="${food.claimedBy != null} ? (${claimantNames[food.claimedBy]} ?: ('User #' + ${food.claimedBy})) : '—'">—</span>
+                    </td>
+                    <td class="px-5 py-3 whitespace-nowrap text-sm text-gray-500"
+                        th:text="${food.claimedAt != null} ? ${#temporals.format(food.claimedAt, 'dd MMM, hh:mm a')} : '—'">—</td>
+
+                    <td class="px-5 py-3 whitespace-nowrap text-sm">
+                        <span th:switch="${food.status}">
+                            <span th:case="'AVAILABLE'" class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-light text-primary">Available</span>
+                            <span th:case="'CLAIMED'" class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-warning-light text-warning-dark">Pending</span>
+                            <span th:case="'APPROVED'" class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-success-light text-success-dark">Approved</span>
+                            <span th:case="'REJECTED'" class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-danger-light text-danger-dark">Rejected</span>
+                            <span th:case="'PICKED_UP'" class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700">Picked Up</span>
+                            <span th:case="'DONATED'" class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-200 text-gray-700">Delivered</span>
+                            <span th:case="'CANCELLED'" class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-500">Cancelled</span>
+                            <span th:case="'EXPIRED'" class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-800 text-white">Expired</span>
+                            <span th:case="*" class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-500" th:text="${food.status}">Status</span>
+                        </span>
+                    </td>
+
+                    <td class="px-5 py-3 whitespace-nowrap text-sm text-gray-500"
+                        th:text="${food.approvedAt != null} ? ${#temporals.format(food.approvedAt, 'dd MMM, hh:mm a')} : '—'">—</td>
+                    <td th:text="${food.expiryDate}" class="px-5 py-3 whitespace-nowrap text-sm text-danger">2025-12-31</td>
+
+                    <td class="px-5 py-3 whitespace-nowrap text-center text-sm font-medium">
+                        <div th:switch="${food.status}">
+                            <span th:case="'CLAIMED'" class="flex items-center justify-center gap-2">
+                                <form th:action="@{/admin/food/status/{id}(id=${food.id})}" method="post" class="inline-block">
+                                    <input type="hidden" name="action" value="APPROVE"/>
+                                    <button type="submit" class="bg-success hover:bg-success-dark text-white px-3 py-1.5 rounded-md text-xs font-semibold transition">
+                                        Approve
+                                    </button>
+                                </form>
+                                <button type="button" th:onclick="'openRejectModal(' + ${food.id} + ')'"
+                                        class="bg-danger hover:bg-danger-dark text-white px-3 py-1.5 rounded-md text-xs font-semibold transition">
+                                    Not Approve
+                                </button>
+                            </span>
+
+                            <span th:case="'AVAILABLE'" class="space-x-3">
+                                <a th:href="@{/admin/food/edit/{id}(id=${food.id})}" class="text-primary hover:text-primary-dark font-medium">Edit</a>
+                                <a th:href="@{/admin/food/close/{id}(id=${food.id})}" class="text-danger hover:text-danger-dark font-medium">Close</a>
+                            </span>
+
+                            <span th:case="'APPROVED'" class="text-success font-semibold text-xs">✔ Approved</span>
+                            <span th:case="'REJECTED'" class="text-danger font-semibold text-xs">✕ Rejected</span>
+                            <span th:case="*" class="text-gray-400 text-xs">—</span>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(foods)}">
+                    <td colspan="10" class="px-6 py-16 text-center text-gray-500">
+                        <i class="bi bi-inbox text-4xl text-gray-300 block mb-3"></i>
+                        <span th:if="${query != null and !query.isEmpty()}">No matching food listings found.</span>
+                        <span th:unless="${query != null and !query.isEmpty()}">No active food listings found.</span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+            <div th:if="${foods == null or foods.isEmpty()}" class="p-16 text-center text-gray-500">
+                <i class="bi bi-inbox text-4xl text-gray-300 block mb-3"></i>
+                <span th:if="${query != null and !query.isEmpty()}">No matching food listings found.</span>
+                <span th:unless="${query != null and !query.isEmpty()}">No active food listings found.</span>
+            </div>
         </div>
     </div>
-</div>
+</main>
 
-<div class="menu-overlay" id="menuOverlay">
-    <div class="menu" id="menu">
-        <h2>Menu</h2>
-        <ul style="list-style: none; padding: 0;">
-            <li style="margin-bottom: 15px;"><a href="#" style="text-decoration: none; color: #333;">About Us</a></li>
-            <li style="margin-bottom: 15px;"><a href="#" style="text-decoration: none; color: #333;">Explore</a></li>
-            <li style="margin-bottom: 15px;"><a href="#" style="text-decoration: none; color: #333;">History</a></li>
-            <li style="margin-bottom: 15px;"><a href="#" style="text-decoration: none; color: #333;">Order</a></li>
-        </ul>
+<!-- ===================== REJECTION REASON MODAL ===================== -->
+<div id="rejectModal" class="hidden fixed inset-0 bg-gray-900/50 backdrop-blur-sm flex items-center justify-center z-50 px-4">
+    <div class="bg-white rounded-xl2 shadow-card-hover max-w-md w-full p-6">
+        <h3 class="text-lg font-bold text-gray-900 mb-4">Reject Claim</h3>
+
+        <form id="rejectForm" method="post">
+            <label class="block text-sm font-medium text-gray-700 mb-1.5">Reason for rejection</label>
+            <select id="reasonSelect" class="w-full px-3 py-2.5 border border-gray-200 rounded-lg mb-3 focus:ring-2 focus:ring-danger/40 focus:border-danger transition">
+                <option value="Food expired">Food expired</option>
+                <option value="Invalid request">Invalid request</option>
+                <option value="Already distributed">Already distributed</option>
+                <option value="Pickup not possible">Pickup not possible</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label class="block text-sm font-medium text-gray-700 mb-1.5">Additional details (required if "Other")</label>
+            <textarea id="customReason" rows="3"
+                      class="w-full px-3 py-2.5 border border-gray-200 rounded-lg mb-4 focus:ring-2 focus:ring-danger/40 focus:border-danger transition"
+                      placeholder="Add any extra context for the user..."></textarea>
+
+            <input type="hidden" name="reason" id="reasonHidden"/>
+
+            <div class="flex justify-end gap-3">
+                <button type="button" onclick="closeRejectModal()"
+                        class="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg font-medium text-sm hover:bg-gray-200 transition">
+                    Cancel
+                </button>
+                <button type="submit" class="bg-danger hover:bg-danger-dark text-white px-4 py-2 rounded-lg font-semibold text-sm transition">
+                    Confirm Rejection
+                </button>
+            </div>
+        </form>
     </div>
 </div>
 
-<nav class="bottom-nav">
-    <div class="nav-item"><i>🏠</i><span>Home</span></div>
-    <div class="nav-item"><i>🍔</i><span>Add Food</span></div>
-    <div class="nav-item"><i>🔔</i><span>Notification</span></div>
-</nav>
-
-<script>
-    const hamburger = document.getElementById('hamburger');
-    const menuOverlay = document.getElementById('menuOverlay');
-    const menu = document.getElementById('menu');
-    hamburger.addEventListener('click', () => {
-        menuOverlay.classList.toggle('active');
-        menu.classList.toggle('active');
-    });
-    menuOverlay.addEventListener('click', (e) => {
-        if (e.target === menuOverlay) {
-            menuOverlay.classList.remove('active');
-            menu.classList.remove('active');
+<script th:inline="javascript">
+    function openRejectModal(foodId) {
+        document.getElementById('rejectForm').action = '/admin/food/reject/' + foodId;
+        document.getElementById('reasonSelect').value = 'Food expired';
+        document.getElementById('customReason').value = '';
+        document.getElementById('rejectModal').classList.remove('hidden');
+    }
+    function closeRejectModal() {
+        document.getElementById('rejectModal').classList.add('hidden');
+    }
+    document.getElementById('rejectForm').addEventListener('submit', function (e) {
+        var selected = document.getElementById('reasonSelect').value;
+        var custom = document.getElementById('customReason').value.trim();
+        if (selected === 'Other' && custom === '') {
+            e.preventDefault();
+            alert('Please provide details for "Other" rejection reason.');
+            return;
         }
+        var finalReason = (selected === 'Other') ? custom : (custom !== '' ? (selected + ' — ' + custom) : selected);
+        document.getElementById('reasonHidden').value = finalReason;
     });
 </script>
+
 </body>
 </html>

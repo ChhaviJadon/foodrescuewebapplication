@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | Food Rescue Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    primary: { DEFAULT: '#2563EB', dark: '#1D4ED8', light: '#DBEAFE' },
+                    success: { DEFAULT: '#10B981', dark: '#059669', light: '#D1FAE5' },
+                    warning: { DEFAULT: '#F59E0B', dark: '#D97706', light: '#FEF3C7' },
+                    danger:  { DEFAULT: '#EF4444', dark: '#DC2626', light: '#FEE2E2' },
+                    surface: '#F8FAFC',
+                },
+                fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                boxShadow: {
+                    card: '0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04)',
+                    'card-hover': '0 10px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04)',
+                },
+                borderRadius: { xl2: '1rem' },
+            }
+        }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-surface min-h-screen">
+
+<header class="bg-white border-b border-gray-100 sticky top-0 z-20">
+  <div class="container mx-auto px-4 md:px-8 py-4 flex justify-between items-center">
+    <h1 class="text-xl font-extrabold text-gray-900">My Profile</h1>
+    <a th:href="@{/admin/dashboard}" class="text-sm font-medium text-gray-500 hover:text-warning transition flex items-center gap-1.5">
+      <i class="bi bi-arrow-left"></i> Back to Dashboard
+    </a>
+  </div>
+</header>
+
+<main class="container mx-auto px-4 md:px-8 py-10">
+  <div class="max-w-2xl mx-auto">
+
+    <div class="bg-gradient-to-br from-warning to-orange-600 rounded-xl2 p-8 text-white text-center shadow-card-hover mb-6">
+      <div class="w-20 h-20 rounded-full bg-white/20 backdrop-blur flex items-center justify-center mx-auto mb-4">
+        <i class="bi bi-shop text-4xl"></i>
+      </div>
+      <h2 class="text-2xl font-bold" th:text="${admin.name}">Hotel Sunshine</h2>
+      <p class="text-white/80 text-sm mt-1">Donor / Admin Account</p>
+    </div>
+
+    <div class="bg-white rounded-xl2 shadow-card border border-gray-100 p-6 space-y-3">
+      <div class="flex items-center gap-4 p-3 rounded-lg hover:bg-gray-50 transition">
+        <span class="w-10 h-10 rounded-lg bg-warning/10 text-warning flex items-center justify-center shrink-0"><i class="bi bi-envelope"></i></span>
+        <div class="min-w-0">
+          <p class="text-xs font-medium text-gray-500">Email (Login ID)</p>
+          <p class="font-semibold text-gray-900 truncate" th:text="${admin.email}">admin@hotel.com</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 p-3 rounded-lg hover:bg-gray-50 transition">
+        <span class="w-10 h-10 rounded-lg bg-warning/10 text-warning flex items-center justify-center shrink-0"><i class="bi bi-telephone"></i></span>
+        <div class="min-w-0">
+          <p class="text-xs font-medium text-gray-500">Phone</p>
+          <p class="font-semibold text-gray-900" th:text="${admin.phone} ?: 'Not provided'">9988776655</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 p-3 rounded-lg hover:bg-gray-50 transition">
+        <span class="w-10 h-10 rounded-lg bg-warning/10 text-warning flex items-center justify-center shrink-0"><i class="bi bi-geo-alt"></i></span>
+        <div class="min-w-0">
+          <p class="text-xs font-medium text-gray-500">Address</p>
+          <p class="font-semibold text-gray-900" th:text="${admin.address} ?: 'Not provided'">Not provided</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-6">
+      <a th:href="@{/admin/settings}" class="bg-warning hover:bg-warning-dark text-white px-6 py-2.5 rounded-lg font-medium text-sm transition inline-flex items-center gap-2">
+        <i class="bi bi-pencil-square"></i> Edit Profile
+      </a>
+    </div>
+  </div>
+</main>
+</body>
+</html>

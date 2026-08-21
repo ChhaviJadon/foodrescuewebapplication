@@ -1,240 +1,98 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin - Notifications</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Notifications | Food Rescue Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { DEFAULT: '#2563EB', dark: '#1D4ED8', light: '#DBEAFE' },
+                        success: { DEFAULT: '#10B981', dark: '#059669', light: '#D1FAE5' },
+                        warning: { DEFAULT: '#F59E0B', dark: '#D97706', light: '#FEF3C7' },
+                        danger:  { DEFAULT: '#EF4444', dark: '#DC2626', light: '#FEE2E2' },
+                        surface: '#F8FAFC',
+                    },
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                    boxShadow: {
+                        card: '0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04)',
+                        'card-hover': '0 10px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04)',
+                    },
+                    borderRadius: { xl2: '1rem' },
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
-    <style>
-        /* CSS Variables for consistent theming */
-        :root {
-            --primary-color: #28a745;
-            --shadow-light: 0 4px 15px rgba(40, 167, 69, 0.1);
-            --shadow-hover: 0 8px 25px rgba(40, 167, 69, 0.2);
-            --card-bg: rgba(255, 255, 255, 0.95);
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes slideInDownSmooth {
-            from { opacity: 0; transform: translateY(-60px) scale(0.95); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        @keyframes slideInLeft {
-            from { opacity: 0; transform: translateX(-50px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-        @keyframes slideInRight {
-            from { opacity: 0; transform: translateX(50px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-
-        /* Animation Classes */
-        .animate-fade-in { animation: fadeInUp 1s ease-out forwards; }
-        .animate-slide-in-down { animation: slideInDownSmooth 0.8s ease-out forwards; }
-        .animate-slide-in-left { animation: slideInLeft 0.7s ease-out 0.2s forwards; opacity: 0; }
-        .animate-slide-in-right { animation: slideInRight 0.7s ease-out 0.4s forwards; opacity: 0; }
-
-        /* Page Styles */
-        body {
-            background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
-            font-family: 'Segoe UI', sans-serif;
-            margin: 0;
-            padding-bottom: 80px; /* Space for bottom nav */
-        }
-        .container {
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            margin-top: 20px;
-            animation: fadeInUp 1s ease-out;
-        }
-        h2 {
-            color: var(--primary-color);
-            font-weight: 600;
-            animation: slideInDownSmooth 0.7s ease-out;
-        }
-        .notification-item {
-            background: var(--card-bg);
-            padding: 15px;
-            border-radius: 10px;
-            box-shadow: var(--shadow-light);
-            margin-bottom: 15px;
-            animation: slideInDownSmooth 0.8s ease-out forwards;
-            opacity: 0;
-        }
-        .notification-item:nth-child(1) { animation-delay: 0.2s; }
-        .notification-item:nth-child(2) { animation-delay: 0.3s; }
-        .notification-item:nth-child(3) { animation-delay: 0.4s; }
-
-        /* Header */
-        header {
-            background-color: #fff;
-            padding: 10px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        .hamburger {
-            cursor: pointer;
-            font-size: 24px;
-            transition: transform 0.3s ease;
-        }
-        .hamburger:hover { transform: scale(1.1); }
-
-        /* Hamburger Menu */
-        .menu-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.5);
-            z-index: 999;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-        }
-        .menu-overlay.active { opacity: 1; visibility: visible; }
-        .menu {
-            position: fixed;
-            top: 0;
-            left: -300px;
-            width: 300px;
-            height: 100%;
-            background-color: #fff;
-            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
-            transition: left 0.3s ease;
-            z-index: 1000;
-            padding: 20px;
-        }
-        .menu.active { left: 0; }
-        .menu ul { list-style: none; padding: 0; }
-        .menu li { margin-bottom: 15px; }
-        .menu a { text-decoration: none; color: #333; font-size: 18px; transition: color 0.3s ease; }
-        .menu a:hover { color: #007bff; }
-
-        /* Bottom Navigation */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background-color: #fff;
-            box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
-            display: flex;
-            justify-content: space-around;
-            padding: 10px 0;
-            z-index: 100;
-            animation: fadeInUp 1s ease-out;
-        }
-        .nav-item {
-            text-align: center;
-            flex: 1;
-            cursor: pointer;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-            padding: 5px;
-            border-radius: 10px;
-        }
-        .nav-item:hover {
-            background-color: #f0f0f0;
-            transform: scale(1.05);
-        }
-        .nav-item i {
-            font-size: 24px;
-            display: block;
-            margin-bottom: 5px;
-            color: #28a745;
-        }
-        .nav-item span {
-            font-size: 12px;
-            color: #333;
-            font-weight: 500;
-        }
-
-        /* Responsive */
-        @media (max-width: 600px) {
-            .menu { width: 250px; }
-            .nav-item span { font-size: 10px; }
-            .nav-item i { font-size: 20px; }
-        }
-    </style>
+    <style>body { font-family: 'Inter', sans-serif; }</style>
 </head>
-<body>
-<header>
-    <div class="hamburger" id="hamburger">☰</div>
-    <div style="font-size: 24px; font-weight: bold;">Admin Panel</div>
+<body class="bg-surface min-h-screen">
+
+<header class="bg-white border-b border-gray-100 sticky top-0 z-20">
+    <div class="container mx-auto px-4 md:px-8 py-4 flex justify-between items-center">
+        <h1 class="text-xl font-extrabold text-gray-900">Alerts &amp; Feedback</h1>
+        <a th:href="@{/admin/dashboard}" class="text-sm font-medium text-gray-500 hover:text-warning transition flex items-center gap-1.5">
+            <i class="bi bi-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
 </header>
 
-<div class="container mt-4 animate-fade-in">
-    <h2 class="animate-slide-in-down">Notifications</h2>
-    <p class="animate-slide-in-down">Stay updated with the latest alerts and activities.</p>
-    <div class="notification-item">
-        <h5>New Food Donation</h5>
-        <p>A new food item has been added by a . Check it out!</p>
-        <small class="text-muted">2 hours ago</small>
-    </div>
-    <div class="notification-item">
-        <h5> Activity</h5>
-        <p>A  has rescued an item. View details.</p>
-        <small class="text-muted">5 hours ago</small>
-    </div>
-    <div class="notification-item">
-        <h5>System Alert</h5>
-        <p>Maintenance scheduled for tomorrow.</p>
-        <small class="text-muted">1 day ago</small>
-    </div>
-</div>
+<main class="container mx-auto px-4 md:px-8 py-8">
+    <div class="max-w-3xl mx-auto space-y-4">
 
-<div class="menu-overlay" id="menuOverlay">
-    <div class="menu" id="menu">
-        <h2>Menu</h2>
-        <ul>
-            <li><a href="#">About Us</a></li>
-            <li><a href="#">Explore</a></li>
-            <li><a href="#">History</a></li>
-            <li><a href="#">Order</a></li>
-        </ul>
-    </div>
-</div>
+        <div th:if="${success}" class="p-3 bg-success-light text-success rounded-lg text-sm" th:text="${success}"></div>
+        <div th:if="${error}" class="p-3 bg-danger-light text-danger rounded-lg text-sm" th:text="${error}"></div>
 
-<nav class="bottom-nav">
-    <div class="nav-item" onclick="location.href='/admin/homepage'">
-        <i>🏠</i>
-        <span>Home</span>
-    </div>
-    <div class="nav-item" onclick="location.href='/admin/addfood'">
-        <i>🍔</i>
-        <span>Add Food</span>
-    </div>
-    <div class="nav-item" onclick="location.href='/admin/notifications'">
-        <i>🔔</i>
-        <span>Notification</span>
-    </div>
-</nav>
+        <div class="flex justify-between items-center bg-white rounded-xl2 shadow-card border border-gray-100 p-4">
+            <p class="text-sm text-gray-600">Unread Alerts:
+                <span class="font-bold text-danger" th:text="${unreadCount}">0</span>
+            </p>
+            <form th:action="@{/admin/notifications/mark-all-read}" method="post">
+                <button type="submit" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 text-sm font-medium rounded-lg transition">
+                    Mark All As Read
+                </button>
+            </form>
+        </div>
 
-<script>
-    const hamburger = document.getElementById('hamburger');
-    const menuOverlay = document.getElementById('menuOverlay');
-    const menu = document.getElementById('menu');
-    hamburger.addEventListener('click', () => {
-        menuOverlay.classList.toggle('active');
-        menu.classList.toggle('active');
-    });
-    menuOverlay.addEventListener('click', (e) => {
-        if (e.target === menuOverlay) {
-            menuOverlay.classList.remove('active');
-            menu.classList.remove('active');
-        }
-    });
-</script>
+        <div th:if="${#lists.isEmpty(notifications)}" class="bg-white rounded-xl2 shadow-card border border-gray-100 p-12 text-center">
+            <i class="bi bi-bell-slash text-4xl text-gray-300 block mb-3"></i>
+            <p class="text-gray-500 text-sm">No notifications right now.</p>
+        </div>
+
+        <div class="space-y-3">
+            <div th:each="notif : ${notifications}"
+                 th:class="${notif.read} ? 'bg-white rounded-xl2 shadow-card border border-gray-100 p-4' : 'bg-white rounded-xl2 shadow-card border border-gray-100 border-l-4 border-l-warning p-4'">
+                <p th:class="${notif.read} ? 'font-medium text-gray-600 text-sm' : 'font-semibold text-gray-900 text-sm'" th:text="${notif.message}">Notification message</p>
+                <p class="text-xs text-gray-400 mt-1.5">
+                    <span th:text="${notif.type}">TYPE</span> ·
+                    <span th:text="${notif.status}">PENDING</span> ·
+                    <span th:text="${#temporals.format(notif.createdAt, 'dd MMM, hh:mm a')}">just now</span>
+                </p>
+                <div class="mt-3 flex items-center gap-4 text-sm">
+                    <a th:if="${notif.type.name() == 'FOOD_CLAIMED' and notif.relatedFood != null}"
+                       th:href="@{/admin/explore/search(query=${notif.relatedFood.id})}"
+                       class="text-warning font-medium hover:underline">Review Now</a>
+
+                    <a th:if="${notif.type.name() == 'ADMIN_APPROVAL'}"
+                       th:href="@{/admin/notifications/view/{id}(id=${notif.id})}"
+                       class="text-warning font-medium hover:underline">Review Now</a>
+
+                    <a th:href="@{/admin/notifications/view/{id}(id=${notif.id})}"
+                       class="text-primary font-medium hover:underline">View</a>
+
+                    <form th:if="${notif.status != 'RESOLVED'}"
+                          th:action="@{/admin/notifications/{id}/resolve(id=${notif.id})}"
+                          method="post" class="inline">
+                        <button type="submit" class="text-success font-medium hover:underline">Resolve</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
 </body>
 </html>
-
-

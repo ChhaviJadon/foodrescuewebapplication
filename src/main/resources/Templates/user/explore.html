@@ -1,458 +1,92 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User - Explore Food Rescues</title>
-    <!-- User-specific CSS -->
-    <link href="/css/home.css" rel="stylesheet">
-    <!-- Bootstrap Icons (if needed for icons) -->
+    <title>Available Food | Food Rescue</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { DEFAULT: '#2563EB', dark: '#1D4ED8', light: '#DBEAFE' },
+                        success: { DEFAULT: '#10B981', dark: '#059669', light: '#D1FAE5' },
+                        warning: { DEFAULT: '#F59E0B', dark: '#D97706', light: '#FEF3C7' },
+                        danger:  { DEFAULT: '#EF4444', dark: '#DC2626', light: '#FEE2E2' },
+                        surface: '#F8FAFC',
+                    },
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                    boxShadow: {
+                        card: '0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04)',
+                        'card-hover': '0 10px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04)',
+                    },
+                    borderRadius: { xl2: '1rem' },
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
-    <!-- Assuming Bootstrap CSS is included for styling -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Custom CSS for enhanced styles and animations -->
-    <style>
-        /* CSS Variables for consistent theming (Eco-friendly Food Rescue theme) */
-        :root {
-            --primary-color: #28a745; /* Green for sustainability */
-            --secondary-color: #ffc107; /* Yellow for highlights */
-            --accent-color: #17a2b8; /* Teal for info */
-            --bg-gradient: linear-gradient(135deg, #f0f8f0 0%, #e8f5e8 100%);
-            --shadow-light: 0 4px 15px rgba(40, 167, 69, 0.1);
-            --shadow-hover: 0 8px 25px rgba(40, 167, 69, 0.2);
-            --input-focus: #20c997; /* Teal-green for focus */
-            --card-bg: rgba(255, 255, 255, 0.95);
-        }
-
-        /* Enhanced Keyframe Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes slideInDownSmooth {
-            from {
-                opacity: 0;
-                transform: translateY(-60px) scale(0.95);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-
-        @keyframes slideInLeftStagger {
-            from {
-                opacity: 0;
-                transform: translateX(-60px) scale(0.95);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0) scale(1);
-            }
-        }
-
-        @keyframes pulseGlow {
-            0% {
-                box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.4);
-            }
-            70% {
-                box-shadow: 0 0 0 20px rgba(40, 167, 69, 0);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(40, 167, 69, 0);
-            }
-        }
-
-        @keyframes alertSlideIn {
-            from {
-                opacity: 0;
-                transform: translateX(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes cardFlipIn {
-            from {
-                opacity: 0;
-                transform: rotateY(90deg) scale(0.9);
-            }
-            to {
-                opacity: 1;
-                transform: rotateY(0deg) scale(1);
-            }
-        }
-
-        /* Animation Classes */
-        .animate-fade-in {
-            animation: fadeInUp 1s ease-out forwards;
-        }
-
-        .animate-slide-in-down {
-            animation: slideInDownSmooth 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-        }
-
-        .form-field {
-            animation: slideInLeftStagger 0.6s ease-out forwards;
-            opacity: 0;
-        }
-
-        .form-field:nth-child(1) { animation-delay: 0.1s; }
-        .form-field:nth-child(2) { animation-delay: 0.2s; }
-        .form-field:nth-child(3) { animation-delay: 0.3s; }
-        .form-field:nth-child(4) { animation-delay: 0.4s; }
-
-        .food-card {
-            animation: cardFlipIn 0.7s ease-out forwards;
-            opacity: 0;
-            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-
-        .food-card:nth-child(1) { animation-delay: 0.2s; }
-        .food-card:nth-child(2) { animation-delay: 0.3s; }
-        .food-card:nth-child(3) { animation-delay: 0.4s; }
-        .food-card:nth-child(4) { animation-delay: 0.5s; }
-        .food-card:nth-child(5) { animation-delay: 0.6s; }
-        .food-card:nth-child(6) { animation-delay: 0.7s; }
-
-        /* Alert Animation */
-        .alert {
-            animation: alertSlideIn 0.5s ease-out;
-            border: none;
-            border-radius: 12px;
-            box-shadow: var(--shadow-light);
-            background: linear-gradient(135deg, #d1ecf1, #bee5eb);
-            color: #0c5460;
-            animation: pulseGlow 2s infinite;
-        }
-
-        /* Title Animation */
-        h2 {
-            animation: slideInDownSmooth 0.7s ease-out;
-            color: var(--primary-color);
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            font-weight: 600;
-            margin-bottom: 10px;
-        }
-
-        p {
-            color: #495057;
-            font-size: 1.1rem;
-            margin-bottom: 20px;
-            animation: slideInDownSmooth 0.8s ease-out 0.1s forwards;
-        }
-
-        /* Search Form Enhancements */
-        form {
-            background: var(--card-bg);
-            border-radius: 15px;
-            padding: 20px;
-            box-shadow: var(--shadow-light);
-            margin-bottom: 30px;
-            animation: slideInDownSmooth 0.9s ease-out;
-        }
-
-        .form-control, .form-select {
-            border: 2px solid #e9ecef;
-            border-radius: 12px;
-            padding: 12px 15px;
-            font-size: 1.1rem;
-            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            background: rgba(255, 255, 255, 0.8);
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
-            height: 50px;
-        }
-
-        .form-control:focus, .form-select:focus {
-            border-color: var(--input-focus);
-            box-shadow: 0 0 0 0.2rem rgba(32, 201, 151, 0.25), inset 0 2px 4px rgba(0, 0, 0, 0.05);
-            transform: scale(1.02);
-            background: rgba(255, 255, 255, 1);
-        }
-
-        .btn-primary {
-            background: linear-gradient(45deg, var(--primary-color), #20c997);
-            border: none;
-            border-radius: 12px;
-            padding: 12px 20px;
-            font-weight: 500;
-            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            height: 50px;
-            animation: pulseGlow 2s infinite;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px) scale(1.02);
-            box-shadow: var(--shadow-hover);
-        }
-
-        /* Food Cards Enhancements */
-        .card {
-            border: none;
-            border-radius: 20px;
-            overflow: hidden;
-            background: var(--card-bg);
-            backdrop-filter: blur(10px);
-            box-shadow: var(--shadow-light);
-            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            height: 100%;
-        }
-
-        .card:hover {
-            transform: translateY(-10px) rotate(1deg);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .card-img-top {
-            transition: transform 0.4s ease;
-        }
-
-        .card:hover .card-img-top {
-            transform: scale(1.1);
-        }
-
-        .card-title {
-            color: var(--primary-color);
-            font-weight: 600;
-            margin-bottom: 10px;
-        }
-
-        .card-text {
-            color: #495057;
-            line-height: 1.5;
-        }
-
-        .card ul {
-            margin-bottom: 15px;
-        }
-
-        .card ul li {
-            padding: 5px 0;
-            border-bottom: 1px solid #e9ecef;
-            transition: color 0.3s ease;
-        }
-
-        .card ul li:hover {
-            color: var(--accent-color);
-        }
-
-        .btn-success {
-            background: linear-gradient(45deg, #28a745, #20c997);
-            border: none;
-            border-radius: 25px;
-            padding: 10px 20px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        .btn-success:hover {
-            transform: scale(1.05);
-            box-shadow: var(--shadow-light);
-        }
-
-        /* Pagination Enhancements */
-        .pagination {
-            margin-top: 40px;
-        }
-
-        .page-link {
-            border: none;
-            border-radius: 50%;
-            width: 45px;
-            height: 45px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 5px;
-            background: rgba(255, 255, 255, 0.8);
-            color: var(--primary-color);
-            transition: all 0.3s ease;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        .page-link:hover {
-            background: var(--primary-color);
-            color: white;
-            transform: scale(1.1);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .page-item.active .page-link {
-            background: var(--primary-color);
-            color: white;
-            transform: scale(1.05);
-        }
-
-        /* Back Button */
-        .btn-outline-secondary {
-            border: 2px solid #6c757d;
-            color: #6c757d;
-            border-radius: 25px;
-            padding: 12px 30px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        .btn-outline-secondary:hover {
-            background: #6c757d;
-            color: white;
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-light);
-        }
-
-        /* Page-wide Styles */
-        body {
-            background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        .container {
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            backdrop-filter: blur(10px);
-            margin-top: 20px;
-            animation: fadeInUp 1s ease-out;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .container {
-                padding: 20px;
-                margin: 10px;
-                border-radius: 15px;
-            }
-
-            form {
-                padding: 15px;
-            }
-
-            .form-field, .food-card {
-                animation-delay: 0s !important; /* No stagger on mobile */
-            }
-
-            .row > div {
-                margin-bottom: 20px;
-            }
-
-            .card {
-                margin-bottom: 20px;
-            }
-
-            .pagination .page-link {
-                width: 35px;
-                height: 35px;
-                font-size: 0.9rem;
-            }
-
-            .btn {
-                width: 100%;
-                margin: 5px 0;
-            }
-
-            h2 {
-                font-size: 1.8rem;
-                text-align: center;
-            }
-        }
-
-        /* Smooth Scrolling */
-        html {
-            scroll-behavior: smooth;
-        }
-    </style>
+    <style>body { font-family: 'Inter', sans-serif; }</style>
 </head>
-<body>
-<!-- Simulated navbar for user role -->
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="#">User Panel</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="/user/home">Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="/user/explore">Explore</a></li>
-                <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
-            </ul>
-        </div>
+<body class="bg-surface min-h-screen">
+
+<header class="bg-white/90 backdrop-blur-md border-b border-gray-100 sticky top-0 z-20">
+    <div class="container mx-auto px-4 md:px-8 py-4 flex justify-between items-center">
+        <h1 class="text-xl font-extrabold text-gray-900">Available Food</h1>
+        <a th:href="@{/user/homepage}" class="text-sm font-medium text-gray-500 hover:text-success transition flex items-center gap-1.5">
+            <i class="bi bi-arrow-left"></i> Back to Home
+        </a>
     </div>
-</nav>
+</header>
 
-<!-- Simulated hamburger menu -->
-<div class="hamburger-menu" style="position: fixed; top: 10px; right: 10px; z-index: 1000;">
-    <button class="btn btn-outline-primary" onclick="toggleMenu()">☰ Menu</button>
-    <div id="menu" style="display: none; background: white; padding: 10px; border: 1px solid #ccc;">
-        <ul>
-            <li><a href="#">Files</a></li>
-            <li><a href="#">About Us</a></li>
-            <li><a href="#">Order</a></li>
-            <li><a href="#">Profile</a></li>
-            <li><a href="#">Settings</a></li>
-        </ul>
-    </div>
-</div>
+<main class="container mx-auto px-4 md:px-8 py-8">
 
-<div class="container mt-4 animate-fade-in">
-    <h2 class="animate-slide-in-down">Explore Available Food Rescues</h2>
-    <p class="animate-slide-in-down">Find food items near you that need rescuing.</p>
-
-    <!-- Search/Filter Form -->
-    <form action="/user/explore" method="get" class="mb-4 animate-slide-in-down">
-        <div class="row">
-            <div class="col-md-5 form-field">
-                <input type="text" class="form-control" name="keyword" placeholder="Search by food type or description...">
+    <form th:action="@{/user/explore}" method="get" class="bg-white rounded-xl2 shadow-card border border-gray-100 p-5 mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+            <div class="relative col-span-2">
+                <i class="bi bi-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                <input type="text" name="keyword" th:value="${selectedKeyword}" placeholder="Search item or location..."
+                       class="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-success/40 focus:border-success transition">
             </div>
-            <div class="col-md-3 form-field">
-                <input type="text" class="form-control" name="location" placeholder="Location (e.g., city)">
-            </div>
-            <div class="col-md-2 form-field">
-                <select class="form-select" name="category">
-                    <option value="">All Categories</option>
-                    <option value="fruits">Fruits & Vegetables</option>
-                    <option value="bakery">Bakery</option>
-                    <option value="dairy">Dairy</option>
-                </select>
-            </div>
-            <div class="col-md-2 form-field">
-                <button type="submit" class="btn btn-primary w-100">
-                    <i class="bi bi-search me-2"></i>Search
-                </button>
-            </div>
+            <select name="category" class="px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-success/40 focus:border-success transition">
+                <option value="" th:selected="${selectedCategory == null or selectedCategory.isEmpty()}">All Categories</option>
+                <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}" th:selected="${cat.name() == selectedCategory}">CATEGORY</option>
+            </select>
+            <button type="submit" class="bg-success hover:bg-success-dark text-white font-semibold py-2.5 rounded-lg shadow-sm transition flex items-center justify-center gap-2">
+                <i class="bi bi-search"></i> Search
+            </button>
         </div>
     </form>
 
-    <!-- No food items alert (since ${foods} is empty) -->
-    <div class="alert alert-info animate-slide-in-down">No food items found. Try adjusting your search or check back later!</div>
-
-    <!-- Food Items Grid (empty since no foods) -->
-    <div class="row">
-        <!-- No cards rendered -->
+    <div th:if="${#lists.isEmpty(foods)}" class="bg-white rounded-xl2 shadow-card border border-gray-100 p-12 text-center">
+        <i class="bi bi-basket text-5xl text-gray-300 mb-4 block"></i>
+        <h3 class="text-lg font-bold text-gray-700 mb-1">No food items found</h3>
+        <p class="text-gray-500 text-sm">Please check back later or try a different search.</p>
     </div>
 
-    <!-- Pagination (hidden since totalPages <= 1) -->
-
-    <div class="text-center mt-4 animate-slide-in-down">
-        <a href="/user/home" class="btn btn-outline-secondary">Back to Home</a>
+    <div th:unless="${#lists.isEmpty(foods)}" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div th:each="food : ${foods}" class="bg-white rounded-xl2 shadow-card hover:shadow-card-hover border border-gray-100 overflow-hidden transition-all duration-300 group">
+            <div class="relative overflow-hidden h-44">
+                <img th:src="@{/images/{id}(id=${food.id})}" alt="Food Image"
+                     class="w-full h-full object-cover bg-gray-100 group-hover:scale-105 transition-transform duration-500"
+                     onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27400%27 height=%27200%27%3E%3Crect width=%27400%27 height=%27200%27 fill=%27%23e5e7eb%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%239ca3af%27 font-family=%27sans-serif%27 font-size=%2718%27%3ENo Image%3C/text%3E%3C/svg%3E';">
+                <span class="absolute top-3 left-3 bg-white/95 backdrop-blur px-2.5 py-1 rounded-full text-xs font-semibold text-gray-700" th:text="${food.category}">CATEGORY</span>
+            </div>
+            <div class="p-5">
+                <h3 class="text-lg font-bold text-gray-900 mb-1 truncate" th:text="${food.title}">5KG Fresh Bread Loaves</h3>
+                <p class="text-gray-500 text-sm mb-4 line-clamp-2" th:text="${food.description}">Surplus from morning bake.</p>
+                <div class="flex justify-between items-center pt-3 border-t border-gray-100">
+                    <span class="text-sm font-semibold text-gray-800 bg-gray-50 px-2.5 py-1 rounded-lg" th:text="${food.quantity} + ' ' + ${food.unit}">5 kg</span>
+                    <a th:href="@{/user/claim/{id}(id=${food.id})}"
+                       class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+                        Claim <i class="bi bi-bag-plus"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
     </div>
-</div>
-
-<!-- Simulated bottom navigation -->
-<nav class="navbar fixed-bottom bg-light">
-    <div class="container-fluid d-flex justify-content-around">
-        <a href="#" class="nav-link">🏠 Home</a>
-        <a href="#" class="nav-link">🛒 Cart</a>
-        <a href="#" class="nav-link">🔍search</a>
-    </div>
+</main>
+</body>
+</html>
